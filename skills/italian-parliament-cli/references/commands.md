@@ -20,7 +20,7 @@ Comandi di scoperta (`guide`, `which`, `--help`) documentati nel SKILL.
 - `bills`/`aic`/`votes`/`senato-votes`/`amendments`/`camera-amendments`/`committee-sessions`/`speeches`/`sindacato-ispettivo`/`audizioni`/`bill-progress` accettano `--count-only` (solo il totale).
 - Su un valore enum errato (`--vote-type`, `--rank-by`, ...) l'errore elenca i valori validi.
 - **`html_url`**: i tool su persone e atti/DDL espongono una colonna `html_url` con il link alla scheda istituzionale su `camera.it`/`senato.it`, accanto all'URI SPARQL.
-- **`rss_url`**: i tool sui DDL del Senato (`amendments`, `senato-votes`, `bill-progress`) espongono `rss_url`, il feed RSS con l'iter dettagliato (fasi, sedute, voto finale).
+- **`rss_url`**: i tool sui DDL del Senato (`amendments`, `senato-votes`, `bill-progress`) espongono `rss_url`, il feed RSS con l'iter dettagliato (fasi, sedute, voto finale). Anche `bill-progress` sugli atti della Camera (feed della scheda che il Senato tiene per ogni atto Camera: ogni passaggio, anche commissione→Aula e Camera→Senato) e `documents` (feed degli atti non legislativi, es. Atti del Governo). Per notifiche push su un provvedimento: iscriversi a `rss_url`.
 
 ---
 

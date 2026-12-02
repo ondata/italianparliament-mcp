@@ -2,6 +2,7 @@ import { z } from "zod";
 import { snQuery } from "../core/client.js";
 import { OSR_PREFIXES } from "../core/prefixes.js";
 import { flattenBindings } from "../core/flatten.js";
+import { docRssUrl } from "../core/html-url.js";
 import type { Tool } from "./types.js";
 
 const inputSchema = z.object({
@@ -28,13 +29,14 @@ const columns = [
   "number",
   "legislature",
   "url",
+  "rss_url",
 ];
 
 export const documentsTool: Tool<typeof inputSchema> = {
   name: "documents",
   title: "Documenti parlamentari (Senato)",
   description:
-    "[SENATO] Documenti parlamentari del Senato: atti del governo sottoposti a parere, atti dell'Unione Europea, relazioni della Corte dei Conti, risoluzioni delle commissioni. Filtrabile per legislatura e tipo documento.",
+    "[SENATO] Documenti parlamentari del Senato: atti del governo sottoposti a parere, atti dell'Unione Europea, relazioni della Corte dei Conti, risoluzioni delle commissioni. Filtrabile per legislatura e tipo documento. rss_url è il feed RSS dell'iter del singolo documento sul sito del Senato (presentazione, assegnazioni alle commissioni, pareri): il giornalista ci si iscrive per ricevere ogni passaggio. Sui documenti presentati da uno o due giorni il Senato può non aver ancora generato il feed (risponde con una pagina di errore).",
   inputSchema,
   examples: [
     "italianparliament documents list --legislature 19 --limit 20",
@@ -81,6 +83,7 @@ OFFSET ${input.offset}`;
       number: r.numeroDoc ?? "",
       legislature: r.legislatura ?? "",
       url: r.url ?? "",
+      rss_url: docRssUrl(r.s, r.legislatura),
     }));
     return { rows, columns };
   },
