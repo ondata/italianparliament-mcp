@@ -4,7 +4,7 @@
 
 ## 2026-12-03 — README del plugin: richieste esterne dichiarate
 
-- Per la domanda del portale «Does any skill send data to a service other than the declared connectors?» la risposta onesta è sì: la ricetta sui feed fa aprire a Claude i feed RSS su `www.senato.it`. Il README del plugin ora lo dichiara (solo l'indirizzo del feed pubblico, nessun dato dell'utente) e corregge l'elenco delle fonti del connettore (anche GitHub e documenti.camera.it, come in PRIVACY.md). Tag `plugin-v0.39.0` spostato di nuovo, plugin non ancora inviato.
+- Per la domanda del portale «Does any skill send data to a service other than the declared connectors?» la risposta onesta è sì: la skill fa aprire a Claude pagine pubbliche delle Camere (testi dei ddl su www.camera.it, documenti.camera.it, www.senato.it; feed RSS su www.senato.it). Il README del plugin ora le elenca (solo indirizzi di pagine pubbliche, nessun dato dell'utente; elenco completato su segnalazione di Greptile) e corregge l'elenco delle fonti del connettore (anche GitHub e documenti.camera.it, come in PRIVACY.md). Tag `plugin-v0.39.0` spostato di nuovo, plugin non ancora inviato.
 
 ## 2026-12-03 — link della scheda del plugin
 
