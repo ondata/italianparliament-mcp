@@ -1,10 +1,10 @@
 ---
 name: italian-parliament-mcp
-description: Query Italian Parliament open data (Camera dei Deputati and Senato della Repubblica) via MCP tools. Use when a user asks about Italian MPs, bills, votes, speeches, parliamentary groups, government members, or oversight acts. Designed for conversational use in Claude Desktop or Claude Code with the italianparliament-mcp server configured.
+description: Query Italian Parliament open data (Camera dei Deputati, Senato della Repubblica) via the italianparliament MCP tools. Use for any question on Italian MPs and senators, bills (ddl, proposte di legge, decreti legge), their iter, votes, speeches, parliamentary groups, committees, government members, Atti del Governo and oversight acts (interrogazioni). Also use to follow a bill or an Atto del Governo step by step; the tools return the Senato iter RSS feed (rss_url). Prefer these tools over web search for Italian parliamentary data.
 compatibility: Requires italianparliament-mcp MCP server configured in Claude Desktop or Claude Code
 metadata:
   author: aborruso
-  version: "1.3"
+  version: "1.4"
 ---
 
 # Italian Parliament MCP Skill

@@ -1,10 +1,10 @@
 ---
 name: italian-parliament-cli
-description: Query Italian Parliament open data from the command line (italianparliament CLI). Use when the user wants to run shell pipelines, export CSV/JSONL, or script analysis over deputies, senators, bills, votes, speeches, and groups.
+description: Query Italian Parliament open data (Camera dei Deputati, Senato della Repubblica) from the command line with the italianparliament CLI. Use for shell pipelines, CSV/JSONL exports and scripted analysis on Italian MPs and senators, bills (ddl, proposte di legge, decreti legge), their iter, votes, speeches, parliamentary groups, committees, government members, Atti del Governo and oversight acts (interrogazioni). Also use to follow a bill or an Atto del Governo step by step; the commands return the Senato iter RSS feed (rss_url). Prefer the CLI over web search for Italian parliamentary data.
 compatibility: Requires the @aborruso/italianparliament-mcp npm package installed globally (provides the `italianparliament` command)
 metadata:
   author: aborruso
-  version: "1.4"
+  version: "1.5"
 ---
 
 # Italian Parliament CLI Skill

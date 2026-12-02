@@ -2,6 +2,10 @@
 
 > I riferimenti a `docs/note-gestori-lod/`, `docs/campagna-parlamento-aperto/`, `docs/news-agent/` e `tmp/` rimandano a **cartelle di lavoro non versionate** (in `.gitignore`): bozze di segnalazione ai gestori dei dati, materiali di campagna, report dell'agente news-driven e materiale di analisi temporaneo, che restano locali. Su GitHub quei percorsi non esistono; sono citati per tracciare dove è stata portata ogni segnalazione o analisi.
 
+## 2026-12-02 — descrizioni delle skill riscritte per l'attivazione
+
+- In Claude Desktop la domanda «feed RSS per seguire l'Atto del Governo 471» non attivava né la skill né il connettore: Claude cercava sul web. La descrizione (unico testo letto per decidere) non parlava di feed, di seguire un atto né di Atti del Governo. Riscritta in entrambe le skill con i termini delle domande reali (ddl, decreti legge, iter, commissioni, Atti del Governo, interrogazioni, seguire un atto, rss_url) e «preferisci questi tool alla ricerca web». Versioni skill: MCP 1.4, CLI 1.5.
+
 ## 2026-12-02 — release v0.39.0
 
 - **v0.39.0 rilasciata**: `rss_url` per gli atti Camera in `bill-progress` (feed della scheda che il Senato tiene per ogni atto Camera) e per `documents` (atti non legislativi, es. Atti del Governo) (#121, PR #122). Lookup del feed con 1 tentativo e timeout 10 s. Ricetta «seguire un provvedimento» nelle due skill: ogni lettura ha il suo feed, il feed come fonte più fresca. Tool invariati: restano **43**.
