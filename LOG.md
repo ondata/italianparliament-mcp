@@ -7,6 +7,7 @@
 - `bill-progress` sul ramo Camera (`--uri` atto Camera o `--number --branch C`) ora riempie `rss_url`: il Senato tiene una scheda con feed per ogni atto Camera dalla presentazione (fase `C.<n>` del repertorio). Su C.2715 il feed aveva il voto finale del 1/12 mentre la timeline OCD era ferma al 19/10. Una query Senato in più, leggera; se fallisce `rss_url` resta vuoto.
 - `documents` espone `rss_url` (`feed-rss/documenti/doc/rss/{N}/{leg}`), ricavato dall'URI senza query. Verificato su A.G. 476: assegnazioni del 27/11 nel feed, LOD ancora «da assegnare».
 - Fixture: registrate dal vivo solo le query nuove di bill-progress, tolte 2 orfane; replay 415 verdi.
+- Ogni lettura ha il suo feed: C.2715 → feed 59741 (fermo al voto finale Camera del 1/12), la lettura al Senato S.2116 è una scheda nuova con feed 60650 (il 2/12 non ancora generato). Chi segue un atto deve aggiungere il feed della fase nuova dopo ogni passaggio di Camera. Ricetta «seguire un provvedimento» aggiunta alle due skill.
 
 ## 2026-11-14 — release v0.38.1
 

@@ -112,6 +112,22 @@ Tre cose da sapere:
 - **Un vuoto non significa "non si è votato"**: la CLI lo spiega su stderr. Quasi sempre è il numero sbagliato.
 - **Un risultato pieno non è per forza completo.** Restano fuori i voti a codice secco (`EM 1.1077`, `SUBEM 0.1.1077.4`) delle sedute in cui la fonte non ha popolato il riferimento all'atto: capita a **sedute intere**, e capita sui provvedimenti più contesi. Caso reale: la prima lettura della legge elettorale (C.2822), dove `--bill-code 2822` dà 28 votazioni ma le 12 della seduta del 14/7/2026 — compreso l'emendamento preferenze passato 188-187 — non ci sono. Quando l'atto ha avuto un esame in Aula lungo, incrocia sempre con `votes list --date-from … --date-to …` sulle date che leggi in `bill-progress`: lì la colonna `bill_number` è comunque valorizzata, perché l'atto viene ereditato dalla seduta monotematica. Poi il dettaglio con `vote-detail`, mai il conteggio dedotto.
 
+**Seguire un provvedimento (notifiche a ogni passaggio)**
+Domande tipo: «come seguo questo ddl?», «avvisami quando passa in Aula o al Senato», «c'è un feed per l'Atto del Governo n. 476?». La risposta è il feed RSS dell'iter sul sito del Senato, nella colonna `rss_url`.
+```bash
+# atto Camera: feed della scheda che il Senato tiene per ogni atto Camera dalla presentazione
+italianparliament bill-progress list --number 2715 --branch C --legislature 19 --format jsonl | jq -r '.rss_url' | sort -u
+# tutte le letture dello stesso testo, ognuna col suo feed (C.2715 → 59741, S.2116 → 60650)
+italianparliament bill-progress list --number 2715 --branch S --legislature 19 --format jsonl | jq -r '[.phase, .status, .rss_url] | @tsv'
+# DDL Senato
+italianparliament bill-progress list --legislature 19 --keyword "orfani" --format jsonl | jq -r '[.phase, .title, .rss_url] | @tsv'
+# Atto del Governo (e altri atti non legislativi)
+italianparliament documents list --legislature 19 --type 'Atto del Governo' --limit 1000 --format jsonl | jq -r 'select(.number=="476") | .rss_url'
+```
+Il feed di un atto Camera copre i passaggi alla Camera (commissione → Aula, voto finale), spesso prima del dato aperto. **Ogni lettura ha il suo feed**: quando l'atto passa all'altra Camera il feed della fase si ferma e la lettura successiva ha una scheda e un feed nuovi, da aggiungere (il secondo comando li elenca tutti). L'utente si iscrive con un lettore RSS o un bot Telegram di feed (`/add <rss_url>`).
+
+Limiti: `rss_url` vuoto non significa «nessun feed» (lookup non riuscito o atto appena presentato: rimanda alla scheda Senato, pulsante «Segui l'iter»); gli atti presentati da uno o due giorni non hanno ancora il feed; `www.senato.it` è dietro un filtro anti-bot, quindi `curl` sul feed torna vuoto e non è verificato che ogni lettore o bot riesca a scaricarlo; le voci hanno la data dell'evento, non l'ora di pubblicazione. La Camera non ha un feed per singolo atto.
+
 ## Ricerca testuale (`--keyword`)
 
 `--keyword` (su `bills`, `aic`, `committee-sessions`, ecc.) è un **match letterale** sul **titolo formale** dell'atto, non una ricerca semantica: cerca la stringa così com'è nel testo ufficiale. Il lessico giornalistico spesso **non coincide** con quello normativo, quindi un risultato vuoto è quasi sempre un mismatch di parole, **non** un dato assente.

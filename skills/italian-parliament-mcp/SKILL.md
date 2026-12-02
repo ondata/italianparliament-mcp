@@ -39,6 +39,7 @@ See [tool reference](references/tools.md) for the full list with parameters and 
 | Gruppi parlamentari Senato | `senato-groups` / `senator-group-members` |
 | Disegni di legge Camera | `bills` / `bill` |
 | Iter DDL (Camera con `uri`, Senato lista/`ddlUri`) | `bill-progress` |
+| Seguire un provvedimento, avvisi a ogni passaggio (feed RSS) | `bill-progress` / `documents` → campo `rss_url` |
 | Firmatari di un DDL (Camera o Senato, `billUri`) | `bill-signatories` |
 | Testo integrale di un DDL (articolato) | `bill-text` |
 | DDL di un parlamentare come primo firmatario | `member-bills` |
@@ -130,6 +131,15 @@ Non generare la timeline a memoria: costruiscila dai tool, passo per passo. `bil
 3. Aggancia il ramo Senato con `bill-progress` + `number` + `branch: S`. **Attenzione: il numero non si conserva tra i rami** (C.2669 → S.1924), quindi il numero Camera non è il numero Senato. Due esiti possibili, entrambi gestiti: se non esiste un `S.<numero>`, il tool risale da sé all'`osr:idDdl` e restituisce **tutte le fasi del DDL nei due rami** (è quello che vuoi, e ti dà il `ddlUri` della fase Senato); se invece un `S.<numero>` esiste, ricordati che può essere un **atto completamente diverso** (`S.1511` ≠ fase Senato di `C.1511`) — controlla che il titolo sia lo stesso prima di usarlo, o cercalo per titolo con `keyword`.
 4. Voti: Senato `senato-votes` con `ddlUri` (+ caveat fiducia sotto). Camera: **parti da `votes` + `billCode`**, non da `keyword` — prende voto finale, fiducia, ordini del giorno ed emendamenti collegati all'atto nel grafo, che la ricerca per parola chiave manca (la descrizione di una votazione è spesso solo un codice, `EM 1.1077`). Tre avvertenze: è il numero dell'**atto Camera**, non quello del decreto-legge (il DL 100/2026 è il C.3053), quindi parti dall'atto trovato al punto 1; il numero base copre le varianti (`2790` → 2790-bis); e un risultato pieno **non è per forza completo** — restano fuori i voti a codice secco delle sedute in cui la fonte non ha popolato il riferimento all'atto, cosa che capita a sedute intere e sui provvedimenti più contesi (C.2822, legge elettorale: `billCode` dà 28 votazioni, le 12 della seduta del 14/7/2026 col famoso 188-187 sulle preferenze non ci sono). Su un esame in Aula lungo, incrocia sempre con l'**intervallo di date** letto da `bill-progress` e leggi `vote-detail`, invece di dedurre il conteggio.
 5. Contenuto: `bill-text` — il testo **non** è nei metadati; se non lo recuperi, non descrivere il contenuto della legge.
+
+**Seguire un provvedimento (notifiche a ogni passaggio)**
+Domande tipo: «come seguo questo ddl?», «avvisami quando passa in Aula o al Senato», «c'è un feed per l'Atto del Governo n. 476?». La risposta è il feed RSS dell'iter sul sito del Senato, nel campo `rss_url`.
+1. Individua l'atto: Camera → `bills` con `keyword`, poi `bill-progress` con `uri`; Senato → `bill-progress` con `keyword` o `number` + `branch: S`; Atti del Governo e altri atti non legislativi → `documents` (filtra per `type` e cerca il numero).
+2. Leggi `rss_url`. Per un atto Camera è il feed della scheda che il Senato tiene per ogni atto Camera dalla presentazione: copre i passaggi alla Camera (commissione → Aula, voto finale), spesso prima del dato aperto (C.2715: il feed aveva il voto finale del 1/12, la timeline Camera era ferma al 19/10).
+3. **Ogni lettura ha il suo feed.** Il feed di una fase si ferma quando l'atto passa all'altra Camera: la lettura successiva è una scheda nuova con un feed nuovo (C.2715 → feed 59741; S.2116, la lettura al Senato dello stesso testo → feed 60650). Per avere tutte le fasi con il loro `rss_url`: `bill-progress` con `number` + `branch: S` sul numero di partenza. Dopo un passaggio di Camera, l'utente deve iscriversi anche al feed della nuova fase.
+4. L'utente si iscrive con un lettore RSS o un bot Telegram di feed (`/add <rss_url>`).
+
+Limiti da dire: `rss_url` vuoto non significa «nessun feed» (lookup non riuscito o atto appena presentato: rimanda alla scheda Senato, pulsante «Segui l'iter»); gli atti presentati da uno o due giorni non hanno ancora il feed; `www.senato.it` è dietro un filtro anti-bot, quindi un fetch diretto del feed torna vuoto e non è verificato che ogni lettore o bot riesca a scaricarlo; le voci hanno la data dell'evento, non l'ora di pubblicazione. La Camera non ha un feed per singolo atto.
 
 **Obiettivi giornalistici derivabili senza tool dedicato**
 Alcune analisi ricorrenti (es. i **dissidenti/ribelli** che votano contro la linea del proprio gruppo) non hanno un tool dedicato ma si ricavano combinando i tool esistenti. Vedi [obiettivi giornalistici](references/obiettivi-giornalistici.md) per le ricette (ingredienti, passi, scelte analitiche, limiti).
