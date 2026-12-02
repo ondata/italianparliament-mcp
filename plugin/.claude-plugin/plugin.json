@@ -10,6 +10,7 @@
   "homepage": "https://github.com/ondata/italianparliament-mcp",
   "repository": "https://github.com/ondata/italianparliament-mcp",
   "license": "MIT",
+  "privacyPolicyUrl": "https://github.com/ondata/italianparliament-mcp/blob/main/PRIVACY.md",
   "keywords": [
     "italy",
     "parliament",

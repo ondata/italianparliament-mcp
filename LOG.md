@@ -7,7 +7,7 @@
 - Nuova cartella `plugin/`: plugin Anthropic con il connettore remoto (Worker `/mcp`, in `.mcp.json`) e la skill `italian-parliament-mcp`, più `.claude-plugin/marketplace.json` in radice. Si aggiunge in un colpo da claude.ai, Claude Desktop, Cowork e Claude Code (marketplace `ondata/italianparliament-mcp`).
 - La skill nel plugin è una copia (un plugin non può puntare fuori dalla sua cartella): `scripts/sync-plugin.mjs` la ricopia e allinea la versione del plugin a package.json; `src/plugin-sync.test.ts` fallisce se divergono. Passo aggiunto a RELEASING.
 - `claude plugin validate` verde su plugin e marketplace. Provato in Claude Code con `--plugin-dir`: skill caricata, 43 tool, `documents` con `rss_url`. Per la directory mancano icona e `privacyPolicyUrl` (avvisi, non errori).
-- Il Worker ha `observability` attivo (Workers Logs): una politica sulla privacy deve dirlo.
+- `PRIVACY.md` (inglese) per il server remoto: nessun account, argomenti dei tool non salvati dal nostro codice, invocation log di Cloudflare conservati al massimo 7 giorni, niente cookie né database; contatti via issue. `privacyPolicyUrl` nel manifesto. Resta solo l'avviso sull'icona.
 
 ## 2026-12-02 — descrizioni delle skill riscritte per l'attivazione
 

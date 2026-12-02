@@ -25,7 +25,7 @@ In Claude Code:
 
 ## Data and privacy
 
-The connector only reads public open data from the two parliamentary endpoints and needs no account. The server runs on Cloudflare Workers with request logging enabled (Workers Logs); it has no database or other storage of its own.
+The connector only reads public open data from the two parliamentary endpoints and needs no account. The server runs on Cloudflare Workers with request logging enabled (Workers Logs); it has no database or other storage of its own. Details in the [privacy policy](https://github.com/ondata/italianparliament-mcp/blob/main/PRIVACY.md).
 
 ## Source and license
 
