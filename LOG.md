@@ -2,6 +2,10 @@
 
 > I riferimenti a `docs/note-gestori-lod/`, `docs/campagna-parlamento-aperto/`, `docs/news-agent/` e `tmp/` rimandano a **cartelle di lavoro non versionate** (in `.gitignore`): bozze di segnalazione ai gestori dei dati, materiali di campagna, report dell'agente news-driven e materiale di analisi temporaneo, che restano locali. Su GitHub quei percorsi non esistono; sono citati per tracciare dove è stata portata ogni segnalazione o analisi.
 
+## 2026-12-03 — README del plugin: richieste esterne dichiarate
+
+- Per la domanda del portale «Does any skill send data to a service other than the declared connectors?» la risposta onesta è sì: la ricetta sui feed fa aprire a Claude i feed RSS su `www.senato.it`. Il README del plugin ora lo dichiara (solo l'indirizzo del feed pubblico, nessun dato dell'utente) e corregge l'elenco delle fonti del connettore (anche GitHub e documenti.camera.it, come in PRIVACY.md). Tag `plugin-v0.39.0` spostato di nuovo, plugin non ancora inviato.
+
 ## 2026-12-03 — link della scheda del plugin
 
 - L'anteprima del portale ricavava il link alla documentazione dal README del plugin col punto finale della frase (`…italianparliament-mcp.`), quindi rotto. Ora `documentationUrl` (README del repo) e `supportUrl` (issue) sono espliciti in plugin.json. Tag `plugin-v0.39.0` spostato sul nuovo commit: il plugin non era ancora stato inviato.

@@ -25,7 +25,9 @@ In Claude Code:
 
 ## Data and privacy
 
-The connector only reads public open data from the two parliamentary endpoints and needs no account. The server runs on Cloudflare Workers with request logging enabled (Workers Logs); it has no database or other storage of its own. Details in the [privacy policy](https://github.com/ondata/italianparliament-mcp/blob/main/PRIVACY.md).
+The connector reads only public data and needs no account: the SPARQL endpoints of the Camera (`dati.camera.it`) and of the Senato (`dati.senato.it`), the Senato's Akoma Ntoso bulk data on GitHub (`github.com`, `raw.githubusercontent.com`, for amendments) and the amendment pages of the Camera (`documenti.camera.it`). The server runs on Cloudflare Workers with request logging enabled (Workers Logs); it has no database or other storage of its own. Details in the [privacy policy](https://github.com/ondata/italianparliament-mcp/blob/main/PRIVACY.md).
+
+Besides the connector, the skill may ask Claude to open public pages of the Senato on `www.senato.it`: the RSS feed of a bill or of an Atto del Governo (`www.senato.it/feed-rss/...`), to check the latest steps of its iter. These requests contain only the address of the public feed, no user data. The site is behind an anti-bot filter, so a plain fetch may return an empty page.
 
 ## Source and license
 
