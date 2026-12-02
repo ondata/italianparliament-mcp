@@ -1,7 +1,10 @@
 {
   "name": "italianparliament",
   "description": "Italian Parliament open data for Claude: remote MCP connector and skill.",
-  "owner": { "name": "Andrea Borruso", "url": "https://github.com/aborruso" },
+  "owner": {
+    "name": "onData",
+    "url": "https://ondata.it"
+  },
   "plugins": [
     {
       "name": "italianparliament",

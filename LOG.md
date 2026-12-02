@@ -2,6 +2,10 @@
 
 > I riferimenti a `docs/note-gestori-lod/`, `docs/campagna-parlamento-aperto/`, `docs/news-agent/` e `tmp/` rimandano a **cartelle di lavoro non versionate** (in `.gitignore`): bozze di segnalazione ai gestori dei dati, materiali di campagna, report dell'agente news-driven e materiale di analisi temporaneo, che restano locali. Su GitHub quei percorsi non esistono; sono citati per tracciare dove è stata portata ogni segnalazione o analisi.
 
+## 2026-12-03 — editore del plugin: onData
+
+- Il portale della directory rifiutava il plugin («Publisher name may be confused with another»): autore «Andrea Borruso» su un repo dell'organizzazione `ondata`. Autore del plugin e proprietario del marketplace ora sono onData (`https://ondata.it`). Selezionando la cartella `plugin` nel portale, il resto della validazione era verde (12 file, 1 skill, 1 server MCP, lint passati).
+
 ## 2026-12-03 — plugin Claude (#123)
 
 - Nuova cartella `plugin/`: plugin Anthropic con il connettore remoto (Worker `/mcp`, in `.mcp.json`) e la skill `italian-parliament-mcp`, più `.claude-plugin/marketplace.json` in radice. Si aggiunge in un colpo da claude.ai, Claude Desktop, Cowork e Claude Code (marketplace `ondata/italianparliament-mcp`).
