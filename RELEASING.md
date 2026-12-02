@@ -88,6 +88,7 @@ più server MCP HTTP su Cloudflare Worker, skill e pacchetto `.dxt`.
 
 3. **Aggiorna la documentazione**: `LOG.md` (voce in cima, data `YYYY-MM-DD`),
    `README.md`, e le skill in `skills/` se sono cambiati comandi/tool.
+   Se in questo passo cambi `skills/italian-parliament-mcp/`, rilancia `node scripts/sync-plugin.mjs` e `npx vitest run src/plugin-sync.test.ts`: altrimenti il plugin esce con la copia vecchia della skill, e i test del passo 2 non lo vedono più.
 
 4. **Commit e push** su `main`:
 

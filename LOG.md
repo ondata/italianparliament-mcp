@@ -7,7 +7,7 @@
 - Nuova cartella `plugin/`: plugin Anthropic con il connettore remoto (Worker `/mcp`, in `.mcp.json`) e la skill `italian-parliament-mcp`, più `.claude-plugin/marketplace.json` in radice. Si aggiunge in un colpo da claude.ai, Claude Desktop, Cowork e Claude Code (marketplace `ondata/italianparliament-mcp`).
 - La skill nel plugin è una copia (un plugin non può puntare fuori dalla sua cartella): `scripts/sync-plugin.mjs` la ricopia e allinea la versione del plugin a package.json; `src/plugin-sync.test.ts` fallisce se divergono. Passo aggiunto a RELEASING.
 - `claude plugin validate` verde su plugin e marketplace. Provato in Claude Code con `--plugin-dir`: skill caricata, 43 tool, `documents` con `rss_url`. Per la directory mancano icona e `privacyPolicyUrl` (avvisi, non errori).
-- `PRIVACY.md` (inglese) per il server remoto: nessun account, argomenti dei tool non salvati dal nostro codice, invocation log di Cloudflare conservati al massimo 7 giorni, niente cookie né database; contatti via issue. `privacyPolicyUrl` nel manifesto. Resta solo l'avviso sull'icona.
+- `PRIVACY.md` (inglese) per il server remoto: nessun account, argomenti dei tool non salvati dal nostro codice, invocation log di Cloudflare conservati al massimo 7 giorni, niente cookie né database; contatti via issue. `privacyPolicyUrl` nel manifesto. Icona `plugin/.claude-plugin/icon.png` (emiciclo a rete, 1024 px): validazione senza rilievi. Review PR #124: script e test di sync senza `import.meta.dirname` (Node >= 18), RELEASING ripete sync e test se il passo 3 cambia la skill.
 
 ## 2026-12-02 — descrizioni delle skill riscritte per l'attivazione
 

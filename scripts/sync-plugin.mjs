@@ -11,9 +11,12 @@
  *   node scripts/sync-plugin.mjs
  */
 import { cpSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const root = resolve(import.meta.dirname, "..");
+// fileURLToPath e non import.meta.dirname: quello esiste solo da Node 20.11,
+// e il pacchetto dichiara node >= 18.
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const skill = "italian-parliament-mcp";
 const dest = resolve(root, "plugin/skills", skill);
 

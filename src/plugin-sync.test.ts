@@ -1,12 +1,13 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync, statSync } from "node:fs";
-import { join, relative, resolve } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
 // La skill MCP vive in due copie (#123): l'originale in skills/ e quella nel
 // plugin Claude, perché un plugin non può puntare fuori dalla sua cartella.
 // Se si modifica una sola copia, questo test lo dice: allineare con
 // `node scripts/sync-plugin.mjs`.
-const root = resolve(import.meta.dirname, "..");
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SYNC = "node scripts/sync-plugin.mjs";
 
 const files = (dir: string): string[] =>
