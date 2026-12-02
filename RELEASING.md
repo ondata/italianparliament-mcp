@@ -207,6 +207,17 @@ più server MCP HTTP su Cloudflare Worker, skill e pacchetto `.dxt`.
    grep -o '"0\.[0-9]*\.[0-9]*"' dist/worker.js | sort -u   # deve essere X.Y.Z
    ```
 
+9. **Plugin Claude nella directory di Anthropic** (solo se in questa release è cambiato qualcosa in `plugin/`, cioè skill MCP, manifesto, README o icona; la versione del plugin cambia sempre col sync del passo 1):
+
+   La directory non segue `main` ma un tag dedicato `plugin-vX.Y.Z`, così i push su `main` non creano versioni nuove del plugin mentre una è in revisione o in ricorso (un commit nuovo sul riferimento seguito annulla il ricorso aperto). Il primo è `plugin-v0.39.0` su `dcc1c11`.
+
+   ```bash
+   git tag -a plugin-vX.Y.Z -m "plugin vX.Y.Z"
+   git push origin plugin-vX.Y.Z
+   ```
+
+   Poi, nel portale (`claude.ai/directory/manage` → Submissions → il plugin → impostazioni della sorgente), sostituire il tag seguito con `plugin-vX.Y.Z` e rilanciare la validazione. Il marketplace `ondata/italianparliament-mcp` invece legge `main` e si aggiorna da solo per chi l'ha aggiunto con «Sync automatically».
+
 ## Note
 
 - `dist/` è in `.gitignore` ma è incluso nel pacchetto npm via il campo `files`; per il repo gli artefatti sono ricostruiti, non versionati.
