@@ -141,6 +141,13 @@ Domande tipo: «come seguo questo ddl?», «avvisami quando passa in Aula o al S
 
 Limiti da dire: `rss_url` vuoto non significa «nessun feed» (lookup non riuscito o atto appena presentato: rimanda alla scheda Senato, pulsante «Segui l'iter»); gli atti presentati da uno o due giorni non hanno ancora il feed; `www.senato.it` è dietro un filtro anti-bot, quindi un fetch diretto del feed torna vuoto e non è verificato che ogni lettore o bot riesca a scaricarlo; le voci hanno la data dell'evento, non l'ora di pubblicazione. La Camera non ha un feed per singolo atto.
 
+**Il feed come fonte più fresca e più dettagliata.** Oltre a servire per le notifiche, il feed si può leggere per rispondere, con un browser (fetch diretto vuoto per il filtro anti-bot), quando:
+- la timeline del tool sembra ferma: su C.2715 il feed aveva il voto finale del 1/12 mentre `bill-progress` lato Camera era fermo al 19/10. Se l'ultimo stato è vecchio rispetto a una notizia, controlla il feed prima di dire che il passaggio non è avvenuto;
+- servono le **assegnazioni di un Atto del Governo**: il feed distingue la commissione che vota il parere («sede consultiva») da quelle che danno solo osservazioni, mentre `documents` può dire ancora «da assegnare» (AG 476);
+- servono dettagli di seduta che i tool non espongono: esito dei pareri delle commissioni consultive (es. parere sulla copertura finanziaria, art. 81 Cost.), esito della sede referente («concluso l'esame, proposto testo modificato»), fasi della discussione in Aula (discussione generale, articoli, voto finale con «effettuato coordinamento»), audizioni informali sul provvedimento.
+
+Cita il feed come fonte e la data della voce (è la data dell'evento, non di pubblicazione). Non dedurre da un'assenza nel feed: gli atti presentati da uno o due giorni non hanno ancora il feed, e alcune voci hanno campi sporchi (es. un cofirmatario «On. Maurizio null»).
+
 **Obiettivi giornalistici derivabili senza tool dedicato**
 Alcune analisi ricorrenti (es. i **dissidenti/ribelli** che votano contro la linea del proprio gruppo) non hanno un tool dedicato ma si ricavano combinando i tool esistenti. Vedi [obiettivi giornalistici](references/obiettivi-giornalistici.md) per le ricette (ingredienti, passi, scelte analitiche, limiti).
 
