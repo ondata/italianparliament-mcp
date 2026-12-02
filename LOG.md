@@ -2,6 +2,11 @@
 
 > I riferimenti a `docs/note-gestori-lod/`, `docs/campagna-parlamento-aperto/`, `docs/news-agent/` e `tmp/` rimandano a **cartelle di lavoro non versionate** (in `.gitignore`): bozze di segnalazione ai gestori dei dati, materiali di campagna, report dell'agente news-driven e materiale di analisi temporaneo, che restano locali. Su GitHub quei percorsi non esistono; sono citati per tracciare dove è stata portata ogni segnalazione o analisi.
 
+## 2026-12-02 — release v0.39.0
+
+- **v0.39.0 rilasciata**: `rss_url` per gli atti Camera in `bill-progress` (feed della scheda che il Senato tiene per ogni atto Camera) e per `documents` (atti non legislativi, es. Atti del Governo) (#121, PR #122). Lookup del feed con 1 tentativo e timeout 10 s. Ricetta «seguire un provvedimento» nelle due skill: ogni lettura ha il suo feed, il feed come fonte più fresca. Tool invariati: restano **43**.
+- Test di release in replay (419 verdi, 9 saltati), sulle fixture esistenti: le query nuove di bill-progress sono state registrate dal vivo lo stesso giorno, e una suite live completa avrebbe rischiato il 403 per volume del Senato dopo le prove della giornata.
+
 ## 2026-12-02 — rss_url per atti Camera e documenti (#121)
 
 - `bill-progress` sul ramo Camera (`--uri` atto Camera o `--number --branch C`) ora riempie `rss_url`: il Senato tiene una scheda con feed per ogni atto Camera dalla presentazione (fase `C.<n>` del repertorio). Su C.2715 il feed aveva il voto finale del 1/12 mentre la timeline OCD era ferma al 19/10. Una query Senato in più, leggera; se fallisce `rss_url` resta vuoto.
