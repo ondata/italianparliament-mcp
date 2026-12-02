@@ -13,6 +13,8 @@ più server MCP HTTP su Cloudflare Worker, skill e pacchetto `.dxt`.
    - `src/core/client.ts` → stringa `User-Agent` (`italianparliament-mcp/X.Y.Z`)
    - `manifest.json` → campo `version` del pacchetto DXT
 
+   Poi `node scripts/sync-plugin.mjs`: porta la stessa versione nel plugin Claude (`plugin/.claude-plugin/plugin.json`) e ricopia la skill MCP nel plugin. Il test `src/plugin-sync.test.ts` fallisce se non lo si fa.
+
 2. **Build e type-check** (il type-check del MCP SDK richiede heap maggiorato):
 
    ```bash

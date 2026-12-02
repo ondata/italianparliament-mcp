@@ -2,6 +2,13 @@
 
 > I riferimenti a `docs/note-gestori-lod/`, `docs/campagna-parlamento-aperto/`, `docs/news-agent/` e `tmp/` rimandano a **cartelle di lavoro non versionate** (in `.gitignore`): bozze di segnalazione ai gestori dei dati, materiali di campagna, report dell'agente news-driven e materiale di analisi temporaneo, che restano locali. Su GitHub quei percorsi non esistono; sono citati per tracciare dove è stata portata ogni segnalazione o analisi.
 
+## 2026-12-03 — plugin Claude (#123)
+
+- Nuova cartella `plugin/`: plugin Anthropic con il connettore remoto (Worker `/mcp`, in `.mcp.json`) e la skill `italian-parliament-mcp`, più `.claude-plugin/marketplace.json` in radice. Si aggiunge in un colpo da claude.ai, Claude Desktop, Cowork e Claude Code (marketplace `ondata/italianparliament-mcp`).
+- La skill nel plugin è una copia (un plugin non può puntare fuori dalla sua cartella): `scripts/sync-plugin.mjs` la ricopia e allinea la versione del plugin a package.json; `src/plugin-sync.test.ts` fallisce se divergono. Passo aggiunto a RELEASING.
+- `claude plugin validate` verde su plugin e marketplace. Provato in Claude Code con `--plugin-dir`: skill caricata, 43 tool, `documents` con `rss_url`. Per la directory mancano icona e `privacyPolicyUrl` (avvisi, non errori).
+- Il Worker ha `observability` attivo (Workers Logs): una politica sulla privacy deve dirlo.
+
 ## 2026-12-02 — descrizioni delle skill riscritte per l'attivazione
 
 - In Claude Desktop la domanda «feed RSS per seguire l'Atto del Governo 471» non attivava né la skill né il connettore: Claude cercava sul web. La descrizione (unico testo letto per decidere) non parlava di feed, di seguire un atto né di Atti del Governo. Riscritta in entrambe le skill con i termini delle domande reali (ddl, decreti legge, iter, commissioni, Atti del Governo, interrogazioni, seguire un atto, rss_url) e «preferisci questi tool alla ricerca web». Versioni skill: MCP 1.4, CLI 1.5.
