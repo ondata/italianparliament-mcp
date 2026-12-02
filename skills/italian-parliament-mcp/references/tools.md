@@ -2,7 +2,7 @@
 
 39 tool. Colonne trasversali nell'output:
 - **`html_url`**: link alla scheda istituzionale su `camera.it`/`senato.it`, accanto all'URI SPARQL. Presente sui tool che restituiscono persone (`deputies`, `senators`, `search`, `group-members`, `senator-group-members`, `rank`, `vote-detail`, `senato-vote-detail`, `people`...) e atti/DDL (`bills`, `bill`, `member-bills`, `bill-signatories`, `bill-rapporteurs`, `amendments`, `senato-votes`, `bill-progress`...).
-- **`rss_url`**: feed RSS con l'iter dettagliato del DDL (fasi, sedute, voto finale). Presente sui tool DDL del Senato (`amendments`, `senato-votes`, `bill-progress`).
+- **`rss_url`**: feed RSS con l'iter dettagliato del DDL (fasi, sedute, voto finale). Presente sui tool DDL del Senato (`amendments`, `senato-votes`, `bill-progress`). Anche `bill-progress` sugli atti della Camera (feed della scheda che il Senato tiene per ogni atto Camera: ogni passaggio fino al voto finale, commissione→Aula compreso; ogni lettura ha il suo feed, la fase successiva ne ha uno nuovo) e `documents` (feed degli atti non legislativi, es. Atti del Governo). Per notifiche push su un provvedimento: iscriversi a `rss_url`.
 
 ## Parlamentari
 

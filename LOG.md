@@ -2,6 +2,13 @@
 
 > I riferimenti a `docs/note-gestori-lod/`, `docs/campagna-parlamento-aperto/`, `docs/news-agent/` e `tmp/` rimandano a **cartelle di lavoro non versionate** (in `.gitignore`): bozze di segnalazione ai gestori dei dati, materiali di campagna, report dell'agente news-driven e materiale di analisi temporaneo, che restano locali. Su GitHub quei percorsi non esistono; sono citati per tracciare dove è stata portata ogni segnalazione o analisi.
 
+## 2026-12-02 — rss_url per atti Camera e documenti (#121)
+
+- `bill-progress` sul ramo Camera (`--uri` atto Camera o `--number --branch C`) ora riempie `rss_url`: il Senato tiene una scheda con feed per ogni atto Camera dalla presentazione (fase `C.<n>` del repertorio). Su C.2715 il feed aveva il voto finale del 1/12 mentre la timeline OCD era ferma al 19/10. Una query Senato in più, leggera; se fallisce `rss_url` resta vuoto.
+- `documents` espone `rss_url` (`feed-rss/documenti/doc/rss/{N}/{leg}`), ricavato dall'URI senza query. Verificato su A.G. 476: assegnazioni del 27/11 nel feed, LOD ancora «da assegnare».
+- Fixture: registrate dal vivo solo le query nuove di bill-progress, tolte 2 orfane; replay 415 verdi.
+- Ogni lettura ha il suo feed: C.2715 → feed 59741 (fermo al voto finale Camera del 1/12), la lettura al Senato S.2116 è una scheda nuova con feed 60650 (il 2/12 non ancora generato). Chi segue un atto deve aggiungere il feed della fase nuova dopo ogni passaggio di Camera. Ricetta «seguire un provvedimento» aggiunta alle due skill.
+
 ## 2026-11-14 — release v0.38.1
 
 - **v0.38.1 rilasciata**: solo infrastruttura di test (#117, PR #120): fixture SPARQL, suite completa in CI, `test:record` alla release. Nessun tool nuovo né output diverso: restano **43**.

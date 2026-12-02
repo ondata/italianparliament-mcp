@@ -112,6 +112,31 @@ Tre cose da sapere:
 - **Un vuoto non significa "non si è votato"**: la CLI lo spiega su stderr. Quasi sempre è il numero sbagliato.
 - **Un risultato pieno non è per forza completo.** Restano fuori i voti a codice secco (`EM 1.1077`, `SUBEM 0.1.1077.4`) delle sedute in cui la fonte non ha popolato il riferimento all'atto: capita a **sedute intere**, e capita sui provvedimenti più contesi. Caso reale: la prima lettura della legge elettorale (C.2822), dove `--bill-code 2822` dà 28 votazioni ma le 12 della seduta del 14/7/2026 — compreso l'emendamento preferenze passato 188-187 — non ci sono. Quando l'atto ha avuto un esame in Aula lungo, incrocia sempre con `votes list --date-from … --date-to …` sulle date che leggi in `bill-progress`: lì la colonna `bill_number` è comunque valorizzata, perché l'atto viene ereditato dalla seduta monotematica. Poi il dettaglio con `vote-detail`, mai il conteggio dedotto.
 
+**Seguire un provvedimento (notifiche a ogni passaggio)**
+Domande tipo: «come seguo questo ddl?», «avvisami quando passa in Aula o al Senato», «c'è un feed per l'Atto del Governo n. 476?». La risposta è il feed RSS dell'iter sul sito del Senato, nella colonna `rss_url`.
+```bash
+# atto Camera: feed della scheda che il Senato tiene per ogni atto Camera dalla presentazione
+italianparliament bill-progress list --number 2715 --branch C --legislature 19 --format jsonl | jq -r '.rss_url' | sort -u
+# tutte le letture dello stesso testo, ognuna col suo feed (C.2715 → 59741, S.2116 → 60650).
+# Controlla il titolo: se esiste un S.<numero> omonimo torna quello, che è un atto diverso (C.1511 ≠ S.1511, leg. 18):
+# allora cerca la fase per titolo con --keyword
+italianparliament bill-progress list --number 2715 --branch S --legislature 19 --format jsonl | jq -r '[.phase, .status, .rss_url] | @tsv'
+# DDL Senato
+italianparliament bill-progress list --legislature 19 --keyword "orfani" --format jsonl | jq -r '[.phase, .title, .rss_url] | @tsv'
+# Atto del Governo (e altri atti non legislativi)
+italianparliament documents list --legislature 19 --type 'Atto del Governo' --limit 1000 --format jsonl | jq -r 'select(.number=="476") | .rss_url'
+```
+Il feed di un atto Camera copre i passaggi alla Camera (commissione → Aula, voto finale), spesso prima del dato aperto. **Ogni lettura ha il suo feed**: quando l'atto passa all'altra Camera il feed della fase si ferma e la lettura successiva ha una scheda e un feed nuovi, da aggiungere (il secondo comando li elenca, se il numero non ha un omonimo al Senato: controlla sempre che il titolo sia lo stesso). L'utente si iscrive con un lettore RSS o un bot Telegram di feed (`/add <rss_url>`).
+
+Limiti: `rss_url` vuoto non significa «nessun feed» (lookup non riuscito o atto appena presentato: rimanda alla scheda Senato, pulsante «Segui l'iter»); gli atti presentati da uno o due giorni non hanno ancora il feed; `www.senato.it` è dietro un filtro anti-bot, quindi `curl` sul feed torna vuoto e non è verificato che ogni lettore o bot riesca a scaricarlo; le voci hanno la data dell'evento, non l'ora di pubblicazione. La Camera non ha un feed per singolo atto.
+
+**Il feed come fonte più fresca e più dettagliata.** Oltre a servire per le notifiche, il feed si può leggere per rispondere, con un browser (`curl` torna vuoto per il filtro anti-bot; per esempio `agent-browser`), quando:
+- la timeline del tool sembra ferma: su C.2715 il feed aveva il voto finale del 1/12 mentre `bill-progress` lato Camera era fermo al 19/10. Se l'ultimo stato è vecchio rispetto a una notizia, controlla il feed prima di dire che il passaggio non è avvenuto;
+- servono le **assegnazioni di un Atto del Governo**: il feed distingue la commissione che vota il parere («sede consultiva») da quelle che danno solo osservazioni, mentre `documents` può dire ancora «da assegnare» (AG 476);
+- servono dettagli di seduta che i tool non espongono: esito dei pareri delle commissioni consultive (es. parere sulla copertura finanziaria, art. 81 Cost.), esito della sede referente («concluso l'esame, proposto testo modificato»), fasi della discussione in Aula (discussione generale, articoli, voto finale con «effettuato coordinamento»), audizioni informali sul provvedimento.
+
+Cita il feed come fonte e la data della voce (è la data dell'evento, non di pubblicazione). Non dedurre da un'assenza nel feed: gli atti presentati da uno o due giorni non hanno ancora il feed, e alcune voci hanno campi sporchi (es. un cofirmatario «On. Maurizio null»).
+
 ## Ricerca testuale (`--keyword`)
 
 `--keyword` (su `bills`, `aic`, `committee-sessions`, ecc.) è un **match letterale** sul **titolo formale** dell'atto, non una ricerca semantica: cerca la stringa così com'è nel testo ufficiale. Il lessico giornalistico spesso **non coincide** con quello normativo, quindi un risultato vuoto è quasi sempre un mismatch di parole, **non** un dato assente.

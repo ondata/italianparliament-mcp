@@ -1164,6 +1164,11 @@ describe("Senato tools", () => {
     expect(result.rows[0].status_date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     // deve contenere lo stato finale "Legge"
     expect(result.rows.some((r) => /Legge/.test(r.status))).toBe(true);
+    // feed RSS Senato della fase C.2617 (#121), uguale su tutte le righe
+    expect(result.rows[0].rss_url).toMatch(
+      /^https:\/\/www\.senato\.it\/feed-rss\/documenti\/ddl\/rss\/\d+\/18$/,
+    );
+    expect(new Set(result.rows.map((r) => r.rss_url)).size).toBe(1);
   }, 30000);
 
   it("bill-progress: a Camera number on branch S falls back to all phases of the same DDL", async () => {
@@ -1832,6 +1837,12 @@ describe("Senato tools", () => {
     expect(result.rows[0]).toHaveProperty("type");
     expect(result.rows[0]).toHaveProperty("title");
     expect(result.rows[0]).toHaveProperty("status");
+    // feed RSS dell'iter del documento (#121)
+    for (const r of result.rows) {
+      expect(r.rss_url).toBe(
+        `https://www.senato.it/feed-rss/documenti/doc/rss/${r.uri.match(/documento\/(\d+)$/)?.[1]}/19`,
+      );
+    }
   }, 30000);
 
   it("senato-attendance: aggregates vote counts for a senator in legislature 19", async () => {

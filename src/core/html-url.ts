@@ -97,3 +97,21 @@ export function ddlRssUrl(
   if (!ddl) return "";
   return `https://www.senato.it/feed-rss/documenti/ddl/rss/${ddl[1]}/${legislature}`;
 }
+
+/**
+ * Feed RSS per-documento del Senato (atti non legislativi: Atti del Governo,
+ * documenti UE, relazioni…). Stesso schema del feed DDL con `doc` al posto di
+ * `ddl`; il numero è quello dell'URI LOD. Stringa vuota se URI non-documento
+ * o leg mancante. Verificato su A.G. 476 (documento/55352, leg 19).
+ *
+ * http://dati.senato.it/documento/{N} (+ leg) → .../feed-rss/documenti/doc/rss/{N}/{leg}
+ */
+export function docRssUrl(
+  uri: string | undefined | null,
+  legislature: number | string | undefined | null,
+): string {
+  if (!uri || !legislature) return "";
+  const doc = uri.match(/dati\.senato\.it\/documento\/(\d+)$/);
+  if (!doc) return "";
+  return `https://www.senato.it/feed-rss/documenti/doc/rss/${doc[1]}/${legislature}`;
+}

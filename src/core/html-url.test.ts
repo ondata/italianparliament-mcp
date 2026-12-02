@@ -3,6 +3,7 @@ import {
   personHtmlUrl,
   actHtmlUrl,
   ddlRssUrl,
+  docRssUrl,
   parseCameraActUri,
 } from "./html-url.js";
 
@@ -106,5 +107,18 @@ describe("ddlRssUrl", () => {
     expect(ddlRssUrl("http://dati.camera.it/ocd/attocamera.rdf/ac19_1", 19)).toBe(
       "",
     );
+  });
+});
+
+describe("docRssUrl", () => {
+  it("costruisce il feed RSS del documento non legislativo (#121)", () => {
+    expect(docRssUrl("http://dati.senato.it/documento/55352", 19)).toBe(
+      "https://www.senato.it/feed-rss/documenti/doc/rss/55352/19",
+    );
+  });
+
+  it("ritorna stringa vuota senza legislatura o per non-documento", () => {
+    expect(docRssUrl("http://dati.senato.it/documento/55352", undefined)).toBe("");
+    expect(docRssUrl("http://dati.senato.it/ddl/59372", 19)).toBe("");
   });
 });
