@@ -584,8 +584,18 @@ OFFSET ${opts.offset ?? 0}`;
  * Feed RSS Senato dell'iter di un atto Camera: la scheda della fase C.<id>
  * (numero esatto, variante compresa) nel repertorio Senato. Stringa vuota se
  * la fase non c'è, è ambigua o la query non riesce.
+ *
+ * Lookup facoltativo: timeout breve e un solo tentativo, così un Senato lento
+ * non trattiene la timeline Camera già pronta (default: 5 × 60 s) e non si
+ * aggiungono richieste al volume su cui il Senato blocca l'IP.
  */
-async function cameraSenatoRssUrl(legislature: string, id: string): Promise<string> {
+export const CAMERA_RSS_LOOKUP_OPTS = { timeoutMs: 10_000, maxRetries: 1 };
+
+export async function cameraSenatoRssUrl(
+  legislature: string,
+  id: string,
+  query_: typeof snQuery = snQuery,
+): Promise<string> {
   const query = `${OSR_PREFIXES}
 SELECT ?a WHERE {
   ?a osr:numeroFase ?nf ; osr:ramo ?r ; osr:legislatura ${legislature} .
@@ -593,7 +603,7 @@ SELECT ?a WHERE {
 }
 LIMIT 2`;
   try {
-    const raw = flattenBindings(await snQuery(query));
+    const raw = flattenBindings(await query_(query, CAMERA_RSS_LOOKUP_OPTS));
     return raw.length === 1 ? ddlRssUrl(raw[0].a, legislature) : "";
   } catch {
     return "";
