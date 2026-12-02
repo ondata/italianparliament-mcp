@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "italianparliament": {
+      "type": "http",
+      "url": "https://italianparliament-mcp.andy-pr.workers.dev/mcp"
+    }
+  }
+}

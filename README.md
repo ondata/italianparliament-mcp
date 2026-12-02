@@ -47,6 +47,16 @@ italianparliament search find --name schlein
 - **Locale (consigliato)**: dopo l'installazione globale, configura il comando `italianparliament-mcp` (trasporto stdio) nel client MCP — unica modalità con copertura completa dei tool (vedi nota sopra).
 - **Remoto** (più semplice da provare, nessuna installazione): usa l'endpoint `https://italianparliament-mcp.andy-pr.workers.dev/mcp`.
 
+### Come plugin Claude (claude.ai, Claude Desktop, Cowork, Claude Code)
+
+Il modo più semplice in Claude: il **plugin** mette insieme il connettore remoto (l'endpoint qui sopra) e la skill `italian-parliament-mcp`, che si aggiungono con un'azione sola. In claude.ai o in Claude Desktop apri **Plugins → Add → Add marketplace**, inserisci `ondata/italianparliament-mcp`, aggiungi il plugin **Italian Parliament** e collega il connettore dalla pagina del plugin. In Claude Code:
+
+```
+/plugin install italianparliament --marketplace ondata/italianparliament-mcp
+```
+
+Il plugin sta nella cartella [`plugin/`](plugin/). La skill al suo interno è una copia di `skills/italian-parliament-mcp/`: si modifica l'originale e si allinea con `node scripts/sync-plugin.mjs` (un test fallisce se le due copie divergono).
+
 ### Da sorgente (sviluppo)
 
 ```bash

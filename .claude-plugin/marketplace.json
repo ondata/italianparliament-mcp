@@ -1,0 +1,12 @@
+{
+  "name": "italianparliament",
+  "description": "Italian Parliament open data for Claude: remote MCP connector and skill.",
+  "owner": { "name": "Andrea Borruso", "url": "https://github.com/aborruso" },
+  "plugins": [
+    {
+      "name": "italianparliament",
+      "source": "./plugin",
+      "description": "MPs, senators, bills and their iter, votes, speeches, committees, Atti del Governo and oversight acts of the Italian Parliament, from the official Camera and Senato SPARQL endpoints."
+    }
+  ]
+}
