@@ -117,14 +117,16 @@ Domande tipo: «come seguo questo ddl?», «avvisami quando passa in Aula o al S
 ```bash
 # atto Camera: feed della scheda che il Senato tiene per ogni atto Camera dalla presentazione
 italianparliament bill-progress list --number 2715 --branch C --legislature 19 --format jsonl | jq -r '.rss_url' | sort -u
-# tutte le letture dello stesso testo, ognuna col suo feed (C.2715 → 59741, S.2116 → 60650)
+# tutte le letture dello stesso testo, ognuna col suo feed (C.2715 → 59741, S.2116 → 60650).
+# Controlla il titolo: se esiste un S.<numero> omonimo torna quello, che è un atto diverso (C.1511 ≠ S.1511, leg. 18):
+# allora cerca la fase per titolo con --keyword
 italianparliament bill-progress list --number 2715 --branch S --legislature 19 --format jsonl | jq -r '[.phase, .status, .rss_url] | @tsv'
 # DDL Senato
 italianparliament bill-progress list --legislature 19 --keyword "orfani" --format jsonl | jq -r '[.phase, .title, .rss_url] | @tsv'
 # Atto del Governo (e altri atti non legislativi)
 italianparliament documents list --legislature 19 --type 'Atto del Governo' --limit 1000 --format jsonl | jq -r 'select(.number=="476") | .rss_url'
 ```
-Il feed di un atto Camera copre i passaggi alla Camera (commissione → Aula, voto finale), spesso prima del dato aperto. **Ogni lettura ha il suo feed**: quando l'atto passa all'altra Camera il feed della fase si ferma e la lettura successiva ha una scheda e un feed nuovi, da aggiungere (il secondo comando li elenca tutti). L'utente si iscrive con un lettore RSS o un bot Telegram di feed (`/add <rss_url>`).
+Il feed di un atto Camera copre i passaggi alla Camera (commissione → Aula, voto finale), spesso prima del dato aperto. **Ogni lettura ha il suo feed**: quando l'atto passa all'altra Camera il feed della fase si ferma e la lettura successiva ha una scheda e un feed nuovi, da aggiungere (il secondo comando li elenca, se il numero non ha un omonimo al Senato: controlla sempre che il titolo sia lo stesso). L'utente si iscrive con un lettore RSS o un bot Telegram di feed (`/add <rss_url>`).
 
 Limiti: `rss_url` vuoto non significa «nessun feed» (lookup non riuscito o atto appena presentato: rimanda alla scheda Senato, pulsante «Segui l'iter»); gli atti presentati da uno o due giorni non hanno ancora il feed; `www.senato.it` è dietro un filtro anti-bot, quindi `curl` sul feed torna vuoto e non è verificato che ogni lettore o bot riesca a scaricarlo; le voci hanno la data dell'evento, non l'ora di pubblicazione. La Camera non ha un feed per singolo atto.
 
