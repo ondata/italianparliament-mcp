@@ -1,9 +1,28 @@
 import { createServer, registerAll } from "./server.js";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 
+/**
+ * Variabili d'ambiente del Worker. `OPENAI_APPS_CHALLENGE` è il codice che il
+ * portale di invio dei plugin OpenAI chiede di servire per verificare il
+ * dominio del server MCP (#128). Si imposta come segreto, non nel repo:
+ * `npx wrangler secret put OPENAI_APPS_CHALLENGE`.
+ */
+export interface Env {
+  OPENAI_APPS_CHALLENGE?: string;
+}
+
 export default {
-  async fetch(request: Request): Promise<Response> {
+  async fetch(request: Request, env: Env = {}): Promise<Response> {
     const url = new URL(request.url);
+
+    // Verifica del dominio per la directory dei plugin OpenAI: il portale legge
+    // il codice esatto, quindi niente a capo né altro testo. Senza segreto, 404.
+    if (request.method === "GET" && url.pathname === "/.well-known/openai-apps-challenge") {
+      const token = env.OPENAI_APPS_CHALLENGE?.trim();
+      return token
+        ? new Response(token, { headers: { "Content-Type": "text/plain; charset=utf-8" } })
+        : new Response("Not Found", { status: 404 });
+    }
 
     // Root — info page
     if (request.method === "GET" && url.pathname === "/") {

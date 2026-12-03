@@ -2,6 +2,12 @@
 
 > I riferimenti a `docs/note-gestori-lod/`, `docs/campagna-parlamento-aperto/`, `docs/news-agent/` e `tmp/` rimandano a **cartelle di lavoro non versionate** (in `.gitignore`): bozze di segnalazione ai gestori dei dati, materiali di campagna, report dell'agente news-driven e materiale di analisi temporaneo, che restano locali. Su GitHub quei percorsi non esistono; sono citati per tracciare dove è stata portata ogni segnalazione o analisi.
 
+## 2026-12-03 — preparazione per la directory dei plugin OpenAI (#128)
+
+- Il Worker serve `/.well-known/openai-apps-challenge` (verifica del dominio chiesta dal portale OpenAI) leggendo il segreto `OPENAI_APPS_CHALLENGE`; senza segreto risponde 404. `fetch` del Worker ora riceve `env`. Test in `src/worker.test.ts`.
+- Skill MCP neutra rispetto al client: `compatibility` e una riga di `obiettivi-giornalistici.md` non nominano più Claude (requisito OpenAI). Plugin riallineato con `sync-plugin.mjs`.
+- `docs/openai-directory-submission.md`: comandi per la verifica del dominio, 5 casi di prova positivi e 3 negativi verificati dal vivo, note di rilascio.
+
 ## 2026-12-03 — README del plugin: richieste esterne dichiarate
 
 - Per la domanda del portale «Does any skill send data to a service other than the declared connectors?» la risposta onesta è sì: la skill fa aprire a Claude pagine pubbliche delle Camere (testi dei ddl su www.camera.it, documenti.camera.it, www.senato.it; feed RSS su www.senato.it). Il README del plugin ora le elenca (solo indirizzi di pagine pubbliche, nessun dato dell'utente; elenco completato su segnalazione di Greptile) e corregge l'elenco delle fonti del connettore (anche GitHub e documenti.camera.it, come in PRIVACY.md). Tag `plugin-v0.39.0` spostato di nuovo, plugin non ancora inviato.

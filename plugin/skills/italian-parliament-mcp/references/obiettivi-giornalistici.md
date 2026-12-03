@@ -7,7 +7,7 @@ Catalogo di analisi giornalistiche ricorrenti che **non richiedono un tool dedic
 Due modi di applicare la stessa ricetta, a seconda del contesto:
 
 - **CLI**: pipeline shell (`italianparliament <tool> ... --format jsonl | jq ...`), come negli esempi. Prerequisiti: `jq` ≥ 1.6 (i cloni non sono equivalenti: `jaq` cambia i messaggi d'errore e non tollera tutto ciò che jq tollera — se `jq --version` non risponde `jq-1.x`, non è jq); per i volumi grossi conviene `duckdb` sul CSV, più veloce e tipizzato.
-- **MCP** (Claude Desktop / Claude Code): si chiama lo stesso tool e si esegue l'aggregazione **nel ragionamento** (o generando ed eseguendo lo snippet). Gli ingredienti — quali tool e quali campi — sono identici; cambia solo chi calcola la moda/aggregazione.
+- **MCP** (client conversazionale con il server italianparliament): si chiama lo stesso tool e si esegue l'aggregazione **nel ragionamento** (o generando ed eseguendo lo snippet). Gli ingredienti — quali tool e quali campi — sono identici; cambia solo chi calcola la moda/aggregazione.
 
 Ogni voce dichiara: cosa produce, gli ingredienti (quali tool/campi), la ricetta, le scelte analitiche da fare e i limiti di scope.
 
