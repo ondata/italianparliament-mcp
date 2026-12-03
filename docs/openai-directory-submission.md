@@ -29,8 +29,8 @@ Results checked against the live server on 2026-12-03. Counts and rankings chang
 
 2. **Iter of a Camera bill**
    - Prompt: «A che punto è la proposta di legge sul Registro nazionale degli orfani per crimini domestici?»
-   - Expected tools: `bills` (keyword) then `bill-progress` (Camera URI or number 2715, branch C)
-   - Expected result: A.C. 2715 (Carfagna and others), timeline from presentation (2025-11-24) through committee to the floor, approved by the Camera on 2026-12-01 and sent to the Senato; `rss_url` `https://www.senato.it/feed-rss/documenti/ddl/rss/59741/19`. The answer should not invent steps missing from the timeline.
+   - Expected tools: `bills` (keyword), then `bill-progress` twice: Camera timeline (Camera URI, or number 2715 with branch C) and all phases from the Senato register (number 2715 with branch S)
+   - Expected result: A.C. 2715 (Carfagna and others). The Camera timeline goes from presentation (2025-11-24) through committee to the floor debate («In discussione», 2026-10-19): on 2026-12-03 the Camera open data had not yet published the final step. The Senato register call shows the Camera reading C.2715 «approvato» on 2026-12-01 and the new Senato reading S.2116 («da assegnare a commissione», 2026-12-02), each with its own `rss_url` (`…/ddl/rss/59741/19` and `…/ddl/rss/60650/19`). A good answer reports the approval from the Senato register and says the Camera timeline lags; it must not invent steps. No browser or feed reading is needed for this test.
 
 3. **Final vote on a bill**
    - Prompt: «Come ha votato la Camera nel voto finale dell'A.C. 2715?»
