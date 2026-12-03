@@ -209,7 +209,7 @@ più server MCP HTTP su Cloudflare Worker, skill e pacchetto `.dxt`.
 
 9. **Plugin Claude nella directory di Anthropic** (solo se in questa release è cambiato qualcosa in `plugin/`, cioè skill MCP, manifesto, README o icona; la versione del plugin cambia sempre col sync del passo 1):
 
-   La directory non segue `main` ma un tag dedicato `plugin-vX.Y.Z`, così i push su `main` non creano versioni nuove del plugin mentre una è in revisione o in ricorso (un commit nuovo sul riferimento seguito annulla il ricorso aperto). Il primo è `plugin-v0.39.0` su `3d07ad4`.
+   La directory non segue `main` ma un tag dedicato `plugin-vX.Y.Z`, così i push su `main` non creano versioni nuove del plugin mentre una è in revisione o in ricorso (un commit nuovo sul riferimento seguito annulla il ricorso aperto). Il primo è `plugin-v0.39.0` su `9d4c4f7`.
 
    ```bash
    git tag -a plugin-vX.Y.Z -m "plugin vX.Y.Z"

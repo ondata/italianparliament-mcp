@@ -12,7 +12,7 @@
 
 ## 2026-12-03 — tag dedicato per il plugin nella directory
 
-- Il portale della directory segue il tag `plugin-v0.39.0` (annotato, ora su `3d07ad4`), non `main`: ogni commit sul riferimento seguito diventa una versione nuova e annulla un ricorso aperto. RELEASING.md, passo 9: a ogni cambio di `plugin/` si crea `plugin-vX.Y.Z` e si aggiorna il tag nel portale. Il marketplace continua a leggere `main`.
+- Il portale della directory segue il tag `plugin-v0.39.0` (annotato, ora su `9d4c4f7`), non `main`: ogni commit sul riferimento seguito diventa una versione nuova e annulla un ricorso aperto. RELEASING.md, passo 9: a ogni cambio di `plugin/` si crea `plugin-vX.Y.Z` e si aggiorna il tag nel portale. Il marketplace continua a leggere `main`.
 
 ## 2026-12-03 — editore del plugin: onData
 
