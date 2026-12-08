@@ -170,12 +170,15 @@ export function registerAll(server: McpServer): void {
         // Ogni tool qui è una lettura: interroga gli endpoint SPARQL o le
         // pagine pubbliche di Camera e Senato e non scrive nulla da nessuna
         // parte, `sparql` incluso (accetta solo SELECT). Quindi readOnlyHint
-        // ovunque e nessun destructiveHint, che ha senso solo per i tool che
-        // scrivono. `openWorldHint` perché le fonti sono servizi esterni: i
-        // risultati cambiano nel tempo e possono non rispondere.
+        // ovunque e destructiveHint esplicito a false: il directory OpenAI
+        // rifiuta i tool che non dichiarano tutti e tre i valori, anche dove
+        // MCP li darebbe per impliciti. `openWorldHint` perché le fonti sono
+        // servizi esterni: i risultati cambiano nel tempo e possono non
+        // rispondere.
         annotations: {
           title: tool.title,
           readOnlyHint: true,
+          destructiveHint: false,
           openWorldHint: true,
         },
       },
