@@ -2,6 +2,10 @@
 
 > I riferimenti a `docs/note-gestori-lod/`, `docs/campagna-parlamento-aperto/`, `docs/news-agent/` e `tmp/` rimandano a **cartelle di lavoro non versionate** (in `.gitignore`): bozze di segnalazione ai gestori dei dati, materiali di campagna, report dell'agente news-driven e materiale di analisi temporaneo, che restano locali. Su GitHub quei percorsi non esistono; sono citati per tracciare dove è stata portata ogni segnalazione o analisi.
 
+## 2026-12-08 — destructiveHint esplicito su tutti i tool (#130)
+
+- Tutti i tool dichiarano `destructiveHint: false` accanto a `readOnlyHint: true` e `openWorldHint: true`: il directory OpenAI rifiuta i tool senza i tre valori espliciti (`annotations_required`). Serve per #128; dopo il rilascio e il deploy va rifatta la scansione dei tool nel portale.
+
 ## 2026-12-03 — preparazione per la directory dei plugin OpenAI (#128)
 
 - Il Worker serve `/.well-known/openai-apps-challenge` (verifica del dominio chiesta dal portale OpenAI) leggendo il segreto `OPENAI_APPS_CHALLENGE`; senza segreto risponde 404. `fetch` del Worker ora riceve `env`. Test in `src/worker.test.ts`.
