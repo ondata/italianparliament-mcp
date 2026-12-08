@@ -1,7 +1,7 @@
 {
   "name": "italianparliament",
   "displayName": "Italian Parliament",
-  "version": "0.39.0",
+  "version": "0.39.1",
   "description": "Open data of the Italian Parliament (Camera dei Deputati and Senato della Repubblica): MPs and senators, bills and their iter, votes, speeches, groups, committees, government members, Atti del Governo and oversight acts. Includes the remote MCP connector and a skill that guides Claude through the tools, including how to follow a bill step by step via the Senato RSS feed.",
   "author": {
     "name": "onData",
