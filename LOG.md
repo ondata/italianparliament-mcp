@@ -2,6 +2,16 @@
 
 > I riferimenti a `docs/note-gestori-lod/`, `docs/campagna-parlamento-aperto/`, `docs/news-agent/` e `tmp/` rimandano a **cartelle di lavoro non versionate** (in `.gitignore`): bozze di segnalazione ai gestori dei dati, materiali di campagna, report dell'agente news-driven e materiale di analisi temporaneo, che restano locali. Su GitHub quei percorsi non esistono; sono citati per tracciare dove è stata portata ogni segnalazione o analisi.
 
+## 2026-12-15 — endpoint SPARQL del Senato ripristinato
+
+- Il Webmaster del Senato ha risposto il 14/12 che il servizio è stato ripristinato; il 15/12 `/sparql` risponde 200. La Camera è ancora in 503 per manutenzione, senza risposta da `assistenza-dati@camera.it`.
+
+## 2026-12-12 — endpoint SPARQL di Camera e Senato non disponibili
+
+- Camera: `/sparql` risponde 503 con il testo «Endpoint SPARQL temporaneamente sospeso per manutenzione» (prova alle 8:27 UTC). La home di dati.camera.it non segnala la sospensione e non dà una data di ripristino. L'avviso indica il recapito `dati@camera.it`, che però non esiste (bounce «Address not found»). Scritto a `assistenza-dati@camera.it` per chiedere i tempi di ripristino.
+- Senato: `/sparql` risponde 503 con la pagina «Non siete autorizzati a visualizzare la pagina richiesta», sia dalla rete locale sia dal Worker su Cloudflare: è difficile che sia il blocco per volume su un solo IP (quello rispondeva 403). Nessun avviso nella home di dati.senato.it. Scritto a `datamaster@senato.it` (indicato nella pagina Contatti del portale), con `Webmaster@senato.it` in Cc.
+- Nessun avviso pubblico trovato con ricerche web. Finché gli endpoint restano giù, i tool che li interrogano falliscono con `SPARQL request failed after 5 attempts`.
+
 ## 2026-12-08 — v0.39.1: destructiveHint esplicito su tutti i tool (#130)
 
 - Tutti i tool dichiarano `destructiveHint: false` accanto a `readOnlyHint: true` e `openWorldHint: true`: il directory OpenAI rifiuta i tool senza i tre valori espliciti (`annotations_required`). Serve per #128; dopo il rilascio e il deploy va rifatta la scansione dei tool nel portale.
