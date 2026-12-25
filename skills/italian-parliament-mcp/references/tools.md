@@ -206,13 +206,12 @@ Audizioni delle commissioni della Camera: data, commissione, titolo (con nome/ru
 - **Limiti**: audito = stringa nel titolo (non entità); filtro testuale (non tutti i titoli citano il DDL su cui verte l'audizione); nessun link video/YouTube nel LOD.
 
 ### `bill-text` (Camera + Senato)
-Link diretti al testo di un DDL, con tipo risorsa (`format`: html/pdf/urn) e se serve un browser (`auth`: none/browser). Il testo integrale NON è nei dati SPARQL.
+Link diretti al testo di un DDL, con tipo risorsa (`format`: html/pdf/urn) e se si scarica in automatico (`auth`: `none`) o va aperto dall'utente nel suo browser (`auth`: `browser`). Il testo integrale NON è nei dati SPARQL.
 - `uri` (required): URI dell'atto (`http://dati.senato.it/ddl/<N>` o atto Camera)
-- Senato (`auth=browser`): `www.senato.it` è dietro AWS WAF → un fetch diretto torna HTTP 202. Per scaricare e convertire in markdown usare la CLI locale `italianparliament bill-text fetch --did <N>` (apre un browser reale, supera il WAF, converte il PDF con `lit`). Opzioni: `--which "<etichetta>"`, `--all`, `--fascicolo`.
+- Senato (`auth=browser`): pagine non scaricabili in automatico. Si danno i link all'utente, che le apre nel suo browser; senza averlo letto, non si descrive il contenuto del testo.
 - Camera (`auth=none`): pagina fetchabile direttamente.
 - Senato, riga `kind=urn-approvato`: URN NIR del testo approvato dal ramo (identificatore, non un documento). Per numero, data e link Normattiva della legge usare `bill-progress`.
-- Camera, righe `kind=versione`: una per ogni versione del testo (presentato, testo della commissione `_A`, ...) con `date` (ISO), in ordine cronologico. Pagina HTML senza WAF: relazione sotto l'ancora `#RL`, articolato sotto `#PD`, dalla leg. 18 anche `#art.N` per articolo. Presenti dalla leg. 16; le leg. 14-15 non le hanno nel LOD. La lettura successiva della navetta (`-B`) sta sull'URI dell'atto variante, non sull'originale.
-- `bill-text fetch` è solo CLI/locale (richiede `agent-browser` e `lit`), non è un tool MCP.
+- Camera, righe `kind=versione`: una per ogni versione del testo (presentato, testo della commissione `_A`, ...) con `date` (ISO), in ordine cronologico. Pagina HTML scaricabile direttamente: relazione sotto l'ancora `#RL`, articolato sotto `#PD`, dalla leg. 18 anche `#art.N` per articolo. Presenti dalla leg. 16; le leg. 14-15 non le hanno nel LOD. La lettura successiva della navetta (`-B`) sta sull'URI dell'atto variante, non sull'originale.
 
 ## Organizzazione parlamentare
 
