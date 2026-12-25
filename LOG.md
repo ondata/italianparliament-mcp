@@ -2,6 +2,12 @@
 
 > I riferimenti a `docs/note-gestori-lod/`, `docs/campagna-parlamento-aperto/`, `docs/news-agent/` e `tmp/` rimandano a **cartelle di lavoro non versionate** (in `.gitignore`): bozze di segnalazione ai gestori dei dati, materiali di campagna, report dell'agente news-driven e materiale di analisi temporaneo, che restano locali. Su GitHub quei percorsi non esistono; sono citati per tracciare dove è stata portata ogni segnalazione o analisi.
 
+## 2026-12-25 — rilievi della directory dei plugin Claude (#131)
+
+- Ricorso CASE-EBCE91BF respinto: la versione 0.39.0 del plugin resta rifiutata. Quattro rilievi: nome mostrato che indica solo la fonte dei dati, istruzioni per superare il filtro anti-bot di www.senato.it, `author.name` e owner GitHub troppo simili all'editore «AIONDATA».
+- PR #131 (`c900081`): nome mostrato «Italian Parliament by onData»; skill e tool `bill-text` non spiegano più come superare il filtro del Senato, i link vanno all'utente; tolta la riga `come-scaricare` di `bill-text`; test `src/directory-policy.test.ts`. La CLI `bill-text fetch` resta.
+- Nel portale il dominio risulta verificato («A proven domain»). Restano da fare la release (il tool gira sul Worker), il tag `plugin-v0.39.1` e «Submit latest version».
+
 ## 2026-12-15 — endpoint SPARQL del Senato ripristinato
 
 - Il Webmaster del Senato ha risposto il 14/12 che il servizio è stato ripristinato; il 15/12 `/sparql` risponde 200. La Camera è ancora in 503 per manutenzione, senza risposta da `assistenza-dati@camera.it`.
