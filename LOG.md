@@ -4,9 +4,10 @@
 
 ## 2026-12-25 — rilievi della directory dei plugin Claude (#131)
 
+- **Release v0.39.2**: porta sul Worker e su npm il tool `bill-text` corretto. Test in replay (243 fixture, tutte usate): registrazione dal vivo non possibile con l'endpoint della Camera ancora in manutenzione; le modifiche toccano solo testi, non le query.
 - Ricorso CASE-EBCE91BF respinto: la versione 0.39.0 del plugin resta rifiutata. Quattro rilievi: nome mostrato che indica solo la fonte dei dati, istruzioni per superare il filtro anti-bot di www.senato.it, `author.name` e owner GitHub troppo simili all'editore «AIONDATA».
 - PR #131 (`c900081`): nome mostrato «Italian Parliament by onData»; skill e tool `bill-text` non spiegano più come superare il filtro del Senato, i link vanno all'utente; tolta la riga `come-scaricare` di `bill-text`; test `src/directory-policy.test.ts`. La CLI `bill-text fetch` resta.
-- Nel portale il dominio risulta verificato («A proven domain»). Restano da fare la release (il tool gira sul Worker), il tag `plugin-v0.39.1` e «Submit latest version».
+- Nel portale il dominio risulta verificato («A proven domain»). Dopo la release: tag `plugin-v0.39.2` e «Submit latest version».
 
 ## 2026-12-15 — endpoint SPARQL del Senato ripristinato
 
