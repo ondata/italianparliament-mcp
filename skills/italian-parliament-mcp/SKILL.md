@@ -4,7 +4,7 @@ description: Query Italian Parliament open data (Camera dei Deputati, Senato del
 compatibility: Requires the italianparliament MCP server (remote endpoint https://italianparliament-mcp.andy-pr.workers.dev/mcp, or the local server from the npm package) configured in the AI client
 metadata:
   author: aborruso
-  version: "1.5"
+  version: "1.6"
 ---
 
 # Italian Parliament MCP Skill
@@ -141,10 +141,12 @@ Domande tipo: «come seguo questo ddl?», «avvisami quando passa in Aula o al S
 
 Limiti da dire: `rss_url` vuoto non significa «nessun feed» (lookup non riuscito o atto appena presentato: rimanda alla scheda Senato, pulsante «Segui l'iter»); gli atti presentati da uno o due giorni non hanno ancora il feed; `www.senato.it` è dietro un filtro anti-bot, quindi un fetch diretto del feed torna vuoto e non è verificato che ogni lettore o bot riesca a scaricarlo; le voci hanno la data dell'evento, non l'ora di pubblicazione. La Camera non ha un feed per singolo atto.
 
-**Il feed come fonte più fresca e più dettagliata.** Oltre a servire per le notifiche, il feed si può leggere per rispondere, con un browser (fetch diretto vuoto per il filtro anti-bot), quando:
+**Il feed come fonte più fresca e più dettagliata.** Oltre a servire per le notifiche, il feed è utile per rispondere quando:
 - la timeline del tool sembra ferma: su C.2715 il feed aveva il voto finale del 1/12 mentre `bill-progress` lato Camera era fermo al 19/10. Se l'ultimo stato è vecchio rispetto a una notizia, controlla il feed prima di dire che il passaggio non è avvenuto;
 - servono le **assegnazioni di un Atto del Governo**: il feed distingue la commissione che vota il parere («sede consultiva») da quelle che danno solo osservazioni, mentre `documents` può dire ancora «da assegnare» (AG 476);
 - servono dettagli di seduta che i tool non espongono: esito dei pareri delle commissioni consultive (es. parere sulla copertura finanziaria, art. 81 Cost.), esito della sede referente («concluso l'esame, proposto testo modificato»), fasi della discussione in Aula (discussione generale, articoli, voto finale con «effettuato coordinamento»), audizioni informali sul provvedimento.
+
+Se non riesci a leggere il feed, dillo e passa `rss_url` all'utente, che lo apre nel suo browser.
 
 Cita il feed come fonte e la data della voce (è la data dell'evento, non di pubblicazione). Non dedurre da un'assenza nel feed: gli atti presentati da uno o due giorni non hanno ancora il feed, e alcune voci hanno campi sporchi (es. un cofirmatario «On. Maurizio null»).
 
@@ -161,8 +163,8 @@ Alcune analisi ricorrenti (es. i **dissidenti/ribelli** che votano contro la lin
 
 The full text is **not** in the SPARQL data — only metadata. `bill-text` returns the direct links to the text, each with a `format` (html/pdf/urn) and an `auth` field:
 1. `bill-text` with the bill URI (`http://dati.senato.it/ddl/<N>` or a Camera atto URI) → list of resources.
-2. `auth=none` (Camera): the orchestrator can fetch the page directly. For a Camera bill, the `kind=versione` rows are the successive versions of the text (introduced, committee text `_A`, ...) with a `date`: HTML pages without WAF, the explanatory report under the `#RL` anchor and the articles under `#PD`. Available from legislature 16.
-3. `auth=browser` (Senato): `www.senato.it` is behind AWS WAF, so a plain fetch returns HTTP 202. Either let a browser-capable orchestrator open the URL, or use the local CLI `italianparliament bill-text fetch --did <N>` which drives a real browser to clear the WAF, downloads the PDF, and converts it to markdown with `lit`. Use `--which "Relazione"` to pick a specific text, `--all` for every text, `--fascicolo` for the full iter dossier.
+2. `auth=none` (Camera): the orchestrator can fetch the page directly. For a Camera bill, the `kind=versione` rows are the successive versions of the text (introduced, committee text `_A`, ...) with a `date`: HTML pages that can be fetched directly, the explanatory report under the `#RL` anchor and the articles under `#PD`. Available from legislature 16.
+3. `auth=browser` (Senato): these pages cannot be downloaded automatically. Give the links to the user, who opens them in their own browser, and do not describe the content of a text you could not read.
 
 The `did` is the number `<N>` in the Senato DDL URI (`dati.senato.it/ddl/<N>`), same as `?did=` in the scheda URL.
 

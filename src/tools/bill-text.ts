@@ -39,7 +39,7 @@ SELECT ?legislatura ?testo ?approvato WHERE {
       auth: "browser",
       url: `https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?tab=testiEmendamenti&did=${n}`,
       description:
-        "Pagina 'Testi ed emendamenti': elenca i PDF dei singoli testi (Testo DDL, Relazione, testi successivi). Sito dietro AWS WAF: serve un browser.",
+        "Pagina 'Testi ed emendamenti': elenca i PDF dei singoli testi (Testo DDL, Relazione, testi successivi). Non scaricabile in automatico: da aprire nel browser dell'utente.",
     },
     {
       chamber: "senato",
@@ -48,7 +48,7 @@ SELECT ?legislatura ?testo ?approvato WHERE {
       auth: "browser",
       url: `https://www.senato.it/leg/${leg}/BGT/Schede/FascicoloSchedeDDL/ebook/${n}.pdf`,
       description:
-        "Fascicolo iter completo (articolato + relazioni + resoconti commissioni e aula). PDF unico, anche centinaia/migliaia di pagine. Sito dietro AWS WAF: serve un browser.",
+        "Fascicolo iter completo (articolato + relazioni + resoconti commissioni e aula). PDF unico, anche centinaia/migliaia di pagine. Non scaricabile in automatico: da aprire nel browser dell'utente.",
     },
     {
       chamber: "senato",
@@ -56,7 +56,7 @@ SELECT ?legislatura ?testo ?approvato WHERE {
       format: "html",
       auth: "browser",
       url: `https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=${n}`,
-      description: "Scheda DDL (dati generali e iter). Sito dietro AWS WAF: serve un browser.",
+      description: "Scheda DDL (dati generali e iter). Non scaricabile in automatico: da aprire nel browser dell'utente.",
     },
   ];
   if (r.testo) {
@@ -80,15 +80,6 @@ SELECT ?legislatura ?testo ?approvato WHERE {
         "URN NIR del testo approvato da questo ramo (identificatore, non un documento scaricabile). Per numero e data della legge usare bill-progress (law_number, law_date, law_url).",
     });
   }
-  rows.push({
-    chamber: "senato",
-    kind: "come-scaricare",
-    format: "cli",
-    auth: "cli-locale",
-    url: `italianparliament bill-text fetch --did ${n}`,
-    description:
-      "I link Senato qui sopra (auth=browser) NON sono scaricabili con un fetch normale (AWS WAF → HTTP 202). Per ottenere il testo in markdown serve questo comando CLI locale, che apre un browser reale, supera il WAF e converte il PDF con lit. Prerequisiti: pacchetto '@aborruso/italianparliament-mcp' (CLI 'italianparliament'), 'agent-browser' e 'lit' (liteparse) installati. Se usi solo il server MCP remoto la CLI va installata a parte (npm i -g @aborruso/italianparliament-mcp), oppure apri tu i link in un browser.",
-  });
   return rows;
 }
 
@@ -142,7 +133,7 @@ SELECT ?ref WHERE {
       auth: "none",
       url: schedaUrl,
       description:
-        "Scheda dell'atto sul sito Camera (testo, iter, firmatari). Pagina fetchabile direttamente (no WAF).",
+        "Scheda dell'atto sul sito Camera (testo, iter, firmatari). Pagina scaricabile direttamente.",
     });
   }
   if (r.ref) {
@@ -166,7 +157,7 @@ export const billTextTool: Tool<typeof inputSchema> = {
   name: "bill-text",
   title: "Link al testo di un DDL",
   description:
-    "[CAMERA+SENATO] Link diretti al testo di un DDL, con tipo di risorsa (html/pdf/urn) e se serve un browser per scaricarli (campo auth). Pensato per dare a un orchestratore le risorse da leggere. Camera: una riga kind=versione per ogni versione del testo (presentato, testo della commissione, ...) con data (dalla leg. 16; le leg. 14-15 non le hanno nel LOD), pagina HTML senza WAF con relazione sotto #RL e articolato sotto #PD; la lettura successiva della navetta (C.703-B) sta sull'URI dell'atto variante. NB: il testo integrale non è nei dati SPARQL, sta in queste pagine/PDF: se non lo recuperi e leggi davvero, NON descrivere il contenuto della legge (articoli, soglie, importi, sanzioni) — non è un dato disponibile qui. Per scaricare e convertire i PDF del Senato (protetti da AWS WAF) usare la CLI 'bill-text fetch'.",
+    "[CAMERA+SENATO] Link diretti al testo di un DDL, con tipo di risorsa (html/pdf/urn) e se si scaricano in automatico (auth=none) o vanno aperti dall'utente nel suo browser (auth=browser). Pensato per dare a un orchestratore le risorse da leggere. Camera: una riga kind=versione per ogni versione del testo (presentato, testo della commissione, ...) con data (dalla leg. 16; le leg. 14-15 non le hanno nel LOD), pagina HTML scaricabile direttamente, con relazione sotto #RL e articolato sotto #PD; la lettura successiva della navetta (C.703-B) sta sull'URI dell'atto variante. NB: il testo integrale non è nei dati SPARQL, sta in queste pagine/PDF: se non lo recuperi e leggi davvero, NON descrivere il contenuto della legge (articoli, soglie, importi, sanzioni) — non è un dato disponibile qui. Senato: dai i link all'utente.",
   inputSchema,
   examples: [
     "italianparliament bill-text links --uri http://dati.senato.it/ddl/55479",
