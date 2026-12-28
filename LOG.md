@@ -2,6 +2,13 @@
 
 > I riferimenti a `docs/note-gestori-lod/`, `docs/campagna-parlamento-aperto/`, `docs/news-agent/` e `tmp/` rimandano a **cartelle di lavoro non versionate** (in `.gitignore`): bozze di segnalazione ai gestori dei dati, materiali di campagna, report dell'agente news-driven e materiale di analisi temporaneo, che restano locali. Su GitHub quei percorsi non esistono; sono citati per tracciare dove è stata portata ogni segnalazione o analisi.
 
+## 2026-12-28 — endpoint SPARQL della Camera: da 503 a 404
+
+- `https://dati.camera.it/sparql` ora risponde 404 «Pagina non trovata» (GET, con e senza query) e 405 in POST; prima era 503 per manutenzione. Prova alle 14:10 UTC dalla rete locale; anche la CLI fallisce (`SPARQL request failed with status 404`).
+- Il portale appare rifatto: home online, 104 dataset «aggiornati il 27/12/2026», nuova guida in `/documentazione/` con query di esempio. Menu, home e guida puntano ancora a `/sparql`; nessun avviso né data di ripristino nelle pagine viste. Provati senza esito anche `/sparql/`, `/ocd/sparql` e `/virtuoso/sparql`.
+- Il Senato risponde (`senato-groups list` dalla CLI, unico tool provato).
+- Quando l'endpoint della Camera torna: rilanciare i test dal vivo, dati e comportamento potrebbero essere cambiati.
+
 ## 2026-12-25 — rilievi della directory dei plugin Claude (#131)
 
 - **Release v0.39.2**: porta sul Worker e su npm il tool `bill-text` corretto. Test in replay (243 fixture, tutte usate): registrazione dal vivo non possibile con l'endpoint della Camera ancora in manutenzione; le modifiche toccano solo testi, non le query.
