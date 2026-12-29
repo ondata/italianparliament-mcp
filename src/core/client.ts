@@ -83,7 +83,7 @@ async function sparqlRequest(
           method: "GET",
           headers: {
             Accept: "application/json",
-            "User-Agent": "italianparliament-mcp/0.39.2",
+            "User-Agent": "italianparliament-mcp/0.40.0",
           },
           signal: controller.signal,
         });

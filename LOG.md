@@ -4,6 +4,7 @@
 
 ## 2026-12-29 — endpoint ELI-DL: nel tool `sparql` e come riserva di `bill-progress`
 
+- **Release v0.40.0** (#132). Test in replay (440 verdi, 9 saltati): registrazione dal vivo non possibile con `/sparql` della Camera in 503. Registrate dal vivo solo le risposte delle query nuove. Tag del plugin non spostato: ricorso CASE-8EB3B61C aperto.
 - `sparql --endpoint eli-dl` interroga il [laboratorio ELI-DL](https://dati.camera.it/eli-dl-lab/) della Camera: iter di Camera e Senato in un grafo unico, sperimentale, solo XIX legislatura. Risponde mentre `/sparql` è in 503.
 - Limiti misurati: 403 del filtro di sicurezza su query di aggregazione, compreso l'esempio ufficiale «Progetti per ramo e iniziativa» (non documentato); dati in ritardo: S.2116 risulta in commissione, il repertorio Senato la dà approvata in via definitiva il 22/12.
 - `bill-progress` sul ramo Camera usa ELI-DL come riserva quando `/sparql` non risponde (solo XIX), con una NOTA su fonte e possibile ritardo; se l'atto non è in ELI-DL resta l'errore originale. Date identiche a quelle OCD registrate su C.703-B e C.2696 (15 stati), diciture più generiche.
