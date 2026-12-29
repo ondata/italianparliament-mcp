@@ -624,9 +624,15 @@ async function cameraTimelineFromEliDl(
     timeline.readings.length > 1
       ? ` Letture dello stesso progetto nei due rami: ${timeline.readings.join(" → ")}; qui sopra c'è solo C.${parsed.id}, quindi l'ultimo stato mostrato può non essere quello finale.`
       : "";
+  // Mai suggerire il numero Camera con --branch S: se al Senato esiste un DDL
+  // con lo stesso numero si ottiene un'altra legge (C.1080 e S.1080).
+  const senato = timeline.readings.filter((r) => r.startsWith("S.")).at(-1);
+  const riscontro = senato
+    ? `con la scheda ufficiale (html_url) e, per la lettura al Senato (${senato}), con --number ${senato.match(/\d+/)?.[0]} --branch S`
+    : "con la scheda ufficiale (html_url)";
   const notice =
     "NOTA: l'endpoint SPARQL della Camera non risponde, la timeline viene dal laboratorio sperimentale ELI-DL della Camera. " +
-    "Può essere in ritardo di giorni sugli ultimi passaggi: NON presentare l'ultimo stato come stato attuale senza un riscontro, per esempio con --number <n> --branch S. " +
+    `Può essere in ritardo di giorni sugli ultimi passaggi: NON presentare l'ultimo stato come stato attuale senza un riscontro ${riscontro}. ` +
     `Le diciture degli stati sono più generiche e initiative_description è vuota.${letture}`;
   return { raw, notice };
 }

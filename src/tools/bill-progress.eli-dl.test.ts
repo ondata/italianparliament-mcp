@@ -46,6 +46,17 @@ describe("bill-progress: riserva ELI-DL quando /sparql della Camera non risponde
     expect(r.rows[6].law_number).not.toBe("");
     expect(r.notice).toContain("ELI-DL");
     expect(r.notice).toContain("C.703 → S.1055 → C.703-B");
+    // Il riscontro usa il numero della lettura al Senato, non quello Camera.
+    expect(r.notice).toContain("--number 1055 --branch S");
+    expect(r.notice).not.toContain("--number 703");
+  }, 60000);
+
+  it("senza lettura al Senato rimanda alla scheda ufficiale, non a un numero", async () => {
+    cameraDown();
+    const r = await run(act("ac19_1003"));
+    expect(r.rows.length).toBeGreaterThan(0);
+    expect(r.notice).toContain("scheda ufficiale (html_url)");
+    expect(r.notice).not.toContain("--branch S");
   }, 60000);
 
   it("applica filtri di data e paginazione, e un vuoto da filtro resta spiegato", async () => {
