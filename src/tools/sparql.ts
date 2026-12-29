@@ -1,13 +1,13 @@
 import { z } from "zod";
-import { cdQuery, snQuery } from "../core/client.js";
+import { cdQuery, elQuery, snQuery } from "../core/client.js";
 import { flattenBindings } from "../core/flatten.js";
 import type { Tool } from "./types.js";
 
 const inputSchema = z.object({
   query: z.string().min(1).describe("Query SPARQL SELECT da eseguire"),
   endpoint: z
-    .enum(["camera", "senato"])
-    .describe("Endpoint su cui eseguire la query: camera (dati.camera.it) o senato (dati.senato.it)"),
+    .enum(["camera", "senato", "eli-dl"])
+    .describe("Endpoint su cui eseguire la query: camera (dati.camera.it), senato (dati.senato.it) o eli-dl (laboratorio sperimentale della Camera: iter di Camera e Senato in un grafo unico, solo XIX legislatura)"),
   limit: z
     .number()
     .int()
@@ -97,18 +97,23 @@ export const sparqlTool: Tool<typeof inputSchema> = {
     "fare conteggi, aggregazioni o join personalizzati. " +
     "Endpoint Camera: dati.camera.it/sparql (prefisso ocd:). " +
     "Endpoint Senato: dati.senato.it/sparql (prefisso osr:). " +
+    "Endpoint ELI-DL: dati.camera.it/eli-dl-lab (prefisso dl: <http://data.europa.eu/eli/eli-draft-legislation-ontology#>), sperimentale, solo XIX legislatura: " +
+    "collega le letture dello stesso progetto nei due rami (dl:activity_id \"C.2721\" o \"S.1519\", dl:forms_part_of). " +
+    "Può essere in ritardo sugli ultimi passaggi: per lo stato attuale confrontare con bill-progress. " +
+    "Alcune query di aggregazione (COUNT, GROUP BY) vengono rifiutate con 403. " +
     "Solo query SELECT (read-only). Timeout 60s.",
   inputSchema,
   examples: [
     'italianparliament sparql query --endpoint camera --query "PREFIX ocd: <http://dati.camera.it/ocd/> SELECT (COUNT(?s) AS ?n) WHERE { ?s a ocd:deputato }"',
     'italianparliament sparql query --endpoint senato --query "PREFIX osr: <http://dati.senato.it/osr/> SELECT DISTINCT ?type WHERE { ?s a ?type } LIMIT 20"',
     'italianparliament sparql query --endpoint camera --query "PREFIX ocd: <http://dati.camera.it/ocd/> SELECT ?p ?o WHERE { <http://dati.camera.it/ocd/deputato.rdf/d302103_19> ?p ?o }" --limit 50',
+    'italianparliament sparql query --endpoint eli-dl --query "PREFIX dl: <http://data.europa.eu/eli/eli-draft-legislation-ontology#> SELECT ?numero ?inizio WHERE { ?cercato dl:activity_id \\"C.2721\\" ; dl:forms_part_of ?progetto . ?lettura dl:forms_part_of ?progetto ; dl:activity_id ?numero ; dl:activity_order ?ordine . OPTIONAL { ?lettura dl:activity_start_date ?inizio } } ORDER BY ?ordine"',
   ],
   async execute(input) {
     validateSelectQuery(input.query);
     const limitedQuery = injectLimit(input.query, input.limit);
 
-    const queryFn = input.endpoint === "camera" ? cdQuery : snQuery;
+    const queryFn = { camera: cdQuery, senato: snQuery, "eli-dl": elQuery }[input.endpoint];
     const results = await queryFn(limitedQuery);
     const raw = flattenBindings(results);
 

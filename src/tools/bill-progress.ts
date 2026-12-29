@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { snQuery, cdQuery } from "../core/client.js";
+import { snQuery, cdQuery, SparqlError } from "../core/client.js";
+import { eliDlTimeline } from "../core/eli-dl-timeline.js";
 import { OSR_PREFIXES, OCD_PREFIXES } from "../core/prefixes.js";
 import { flattenBindings } from "../core/flatten.js";
 import { decodeHtml } from "../core/decode-html.js";
@@ -98,7 +99,7 @@ export const billProgressTool: Tool<typeof inputSchema> = {
   name: "bill-progress",
   title: "Iter legislativo di un DDL",
   description:
-    "Iter legislativo di un disegno di legge. È la SPINA DORSALE per ricostruire l'iter completo di una legge: usalo per le date reali di ogni fase, non generare la timeline a memoria. [SENATO] senza --uri: lista DDL al Senato con stato corrente dell'iter (assegnato, esame in commissione, approvato, ecc.), filtrabile per legislatura, numero atto (--number 1809 --branch S), parola chiave nel titolo e intervallo date. Con --number ma senza --legislature, il default è la legislatura corrente per evitare omonimi storici rumorosi. [CAMERA] cronologia completa (timeline) di tutti gli stati attraversati dall'atto, in ordine cronologico, in DUE modi: con --uri <atto Camera>, oppure con --number <n> --branch C (risolve l'atto Camera ac<leg>_<n>). Stesse colonne in entrambi i casi. NB: --branch C dà la timeline Camera (una riga per stato), --branch S dà lo stato corrente del DDL al Senato (una riga): l'asimmetria riflette ciò che le due fonti pubblicano. Per seguire un atto da un ramo all'altro NON usare il numero dell'altro ramo: la numerazione non si conserva (il DDL nucleare è C.2669 alla Camera e S.1924 al Senato). Il legame è nel dato: le fasi dello stesso DDL condividono osr:idDdl, e il repertorio Senato contiene anche le fasi Camera (osr:ramo=\"C\"). Perciò --number <n> --branch S, se non trova un DDL S.<n>, cerca da sé la fase C.<n> e restituisce TUTTE le fasi di quel DDL nei due rami, in ordine di iter: è il modo per passare da un atto Camera alla sua lettura al Senato e per ricostruire una navetta a più letture. [LEGGE] Le colonne law_number, law_date e law_url dicono se e quale legge è nata dal DDL: numero e data della legge (osr:numeroLegge/osr:dataLegge del repertorio Senato, valorizzati anche sulle fasi Camera) e il link al testo vigente su Normattiva, costruito dal tipo di atto (osr:natura: legge o legge costituzionale). Vuote = il DDL non è (ancora) legge, salvo una NOTA che dica che la verifica non è riuscita. Sulle leggi costituzionali il LOD porta a volte una seconda coppia con data 2100-01-01: in quel caso law_number e law_date elencano i valori separati da ';' e law_url resta vuoto, perché la coppia giusta non si può dedurre dal dato. Sul ramo Camera la legge compare sulla riga dell'ultimo stato quando questo è 'Approvato definitivamente…'. [NAVETTA, lato Camera] Quando un testo torna modificato dall'altro ramo, la lettura successiva NON sta sull'atto di partenza ma su un atto VARIANTE con suffisso (C.703 → C.703-B): la timeline di C.703 si ferma a 'Approvato, segue Navette' anche se la legge è stata approvata definitivamente anni dopo. Il tool sonda da sé le varianti e, se esistono, lo dice in un NOTA con l'URI da rilanciare: non leggere l'ultimo stato come stato finale finché quella nota non è assente.",
+    "Iter legislativo di un disegno di legge. È la SPINA DORSALE per ricostruire l'iter completo di una legge: usalo per le date reali di ogni fase, non generare la timeline a memoria. [SENATO] senza --uri: lista DDL al Senato con stato corrente dell'iter (assegnato, esame in commissione, approvato, ecc.), filtrabile per legislatura, numero atto (--number 1809 --branch S), parola chiave nel titolo e intervallo date. Con --number ma senza --legislature, il default è la legislatura corrente per evitare omonimi storici rumorosi. [CAMERA] cronologia completa (timeline) di tutti gli stati attraversati dall'atto, in ordine cronologico, in DUE modi: con --uri <atto Camera>, oppure con --number <n> --branch C (risolve l'atto Camera ac<leg>_<n>). Stesse colonne in entrambi i casi. Se l'endpoint della Camera non risponde, per la XIX legislatura la timeline arriva dal laboratorio ELI-DL della Camera, con una NOTA che lo dice: può essere in ritardo di giorni. NB: --branch C dà la timeline Camera (una riga per stato), --branch S dà lo stato corrente del DDL al Senato (una riga): l'asimmetria riflette ciò che le due fonti pubblicano. Per seguire un atto da un ramo all'altro NON usare il numero dell'altro ramo: la numerazione non si conserva (il DDL nucleare è C.2669 alla Camera e S.1924 al Senato). Il legame è nel dato: le fasi dello stesso DDL condividono osr:idDdl, e il repertorio Senato contiene anche le fasi Camera (osr:ramo=\"C\"). Perciò --number <n> --branch S, se non trova un DDL S.<n>, cerca da sé la fase C.<n> e restituisce TUTTE le fasi di quel DDL nei due rami, in ordine di iter: è il modo per passare da un atto Camera alla sua lettura al Senato e per ricostruire una navetta a più letture. [LEGGE] Le colonne law_number, law_date e law_url dicono se e quale legge è nata dal DDL: numero e data della legge (osr:numeroLegge/osr:dataLegge del repertorio Senato, valorizzati anche sulle fasi Camera) e il link al testo vigente su Normattiva, costruito dal tipo di atto (osr:natura: legge o legge costituzionale). Vuote = il DDL non è (ancora) legge, salvo una NOTA che dica che la verifica non è riuscita. Sulle leggi costituzionali il LOD porta a volte una seconda coppia con data 2100-01-01: in quel caso law_number e law_date elencano i valori separati da ';' e law_url resta vuoto, perché la coppia giusta non si può dedurre dal dato. Sul ramo Camera la legge compare sulla riga dell'ultimo stato quando questo è 'Approvato definitivamente…'. [NAVETTA, lato Camera] Quando un testo torna modificato dall'altro ramo, la lettura successiva NON sta sull'atto di partenza ma su un atto VARIANTE con suffisso (C.703 → C.703-B): la timeline di C.703 si ferma a 'Approvato, segue Navette' anche se la legge è stata approvata definitivamente anni dopo. Il tool sonda da sé le varianti e, se esistono, lo dice in un NOTA con l'URI da rilanciare: non leggere l'ultimo stato come stato finale finché quella nota non è assente.",
   emptyHint:
     "Nessun DDL trovato. Se cercavi il DDL Senato di un atto Camera: il numero NON si conserva tra i due rami, quindi il numero Camera non ha un DDL S. omonimo (il tool prova già da sé la fase C.<numero>). Cercalo per titolo con --keyword sul repertorio Senato, oppure parti dal ramo Camera con --number <n> --branch C. Se usavi --keyword, prova il termine normativo o una radice più corta. Non dedurre l'iter: se non torna, non inventare fasi, date o esiti.",
   inputSchema,
@@ -492,8 +493,15 @@ ORDER BY ?date ?st
 LIMIT ${opts.limit ?? 100}
 OFFSET ${opts.offset ?? 0}`;
 
-  const results = await cdQuery(query);
-  const raw = flattenBindings(results);
+  let raw: Row[];
+  let eliNotice: string | undefined;
+  try {
+    raw = flattenBindings(await cdQuery(query));
+  } catch (err) {
+    const fallback = await cameraTimelineFromEliDl(uri, opts, err);
+    raw = fallback.raw;
+    eliNotice = fallback.notice;
+  }
 
   // `parseCameraActUri` e non un `_(\d+)$` inline: gli atti variante della
   // navetta (ac19_703-B) hanno l'id con suffisso, e con il vecchio pattern
@@ -539,7 +547,7 @@ OFFSET ${opts.offset ?? 0}`;
     else Object.assign(last, law);
   }
   if (rows.length === 0 && opts.emptyHint) {
-    return { rows, columns: cols, hint: opts.emptyHint };
+    return { rows, columns: cols, hint: eliNotice ? `${eliNotice} ${opts.emptyHint}` : opts.emptyHint };
   }
   // Il Senato tiene una scheda (con feed RSS dell'iter) anche per gli atti
   // Camera, dalla presentazione: è la fase C.<n> del repertorio (#121). Il feed
@@ -559,8 +567,10 @@ OFFSET ${opts.offset ?? 0}`;
   // l'ultimo stato come stato attuale e sbaglia la storia.
   // Solo a offset 0 e su pagina piena di righe: oltre la prima pagina il
   // notice sarebbe rumore ripetuto.
+  // Con la riserva ELI-DL il probe è inutile (stesso endpoint che non
+  // risponde): le letture del progetto le elenca già il suo avviso.
   const variants =
-    rows.length > 0 && (opts.offset ?? 0) === 0
+    !eliNotice && rows.length > 0 && (opts.offset ?? 0) === 0
       ? await navetteVariants(uri)
       : [];
   if (variants.length > 0) {
@@ -577,7 +587,48 @@ OFFSET ${opts.offset ?? 0}`;
       `per la lettura successiva rilancia bill-progress con l'URI indicato.`;
     return { rows, columns: cols, notice: lawNotice ? `${lawNotice} ${notice}` : notice };
   }
-  return lawNotice ? { rows, columns: cols, notice: lawNotice } : { rows, columns: cols };
+  const notice = [eliNotice, lawNotice].filter(Boolean).join(" ");
+  return notice ? { rows, columns: cols, notice } : { rows, columns: cols };
+}
+
+/**
+ * Riserva della timeline Camera: se /sparql non risponde, gli stati si leggono
+ * dal laboratorio ELI-DL (solo XIX legislatura), nella stessa forma della
+ * query OCD. Se nemmeno lì si trovano si rilancia l'errore originale: un
+ * risultato vuoto si leggerebbe come "atto senza iter".
+ */
+async function cameraTimelineFromEliDl(
+  uri: string,
+  opts: { keyword?: string; dateFrom?: string; dateTo?: string; limit?: number; offset?: number },
+  original: unknown,
+): Promise<{ raw: Row[]; notice: string }> {
+  const parsed = parseCameraActUri(uri);
+  // 400 = query sbagliata da noi: va vista, non coperta dalla riserva.
+  if (!parsed || !(original instanceof SparqlError) || original.status === 400) throw original;
+  const timeline = await eliDlTimeline(parsed.legislature, parsed.id).catch(() => undefined);
+  if (!timeline) throw original;
+
+  const keyword = opts.keyword?.toLowerCase();
+  const offset = opts.offset ?? 0;
+  const raw = timeline.states
+    .filter(
+      (s) =>
+        (!keyword || timeline.title.toLowerCase().includes(keyword)) &&
+        (!opts.dateFrom || s.date >= opts.dateFrom) &&
+        (!opts.dateTo || s.date <= opts.dateTo),
+    )
+    .slice(offset, offset + (opts.limit ?? 100))
+    .map((s) => ({ titolo: timeline.title, date: s.date, stato: s.status, pres: timeline.start }));
+
+  const letture =
+    timeline.readings.length > 1
+      ? ` Letture dello stesso progetto nei due rami: ${timeline.readings.join(" → ")}; qui sopra c'è solo C.${parsed.id}, quindi l'ultimo stato mostrato può non essere quello finale.`
+      : "";
+  const notice =
+    "NOTA: l'endpoint SPARQL della Camera non risponde, la timeline viene dal laboratorio sperimentale ELI-DL della Camera. " +
+    "Può essere in ritardo di giorni sugli ultimi passaggi: NON presentare l'ultimo stato come stato attuale senza un riscontro, per esempio con --number <n> --branch S. " +
+    `Le diciture degli stati sono più generiche e initiative_description è vuota.${letture}`;
+  return { raw, notice };
 }
 
 /**
