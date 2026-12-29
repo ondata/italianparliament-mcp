@@ -1286,7 +1286,7 @@ const memberBillsList = defineCommand({
 });
 
 const sparqlArgs = {
-  endpoint: { type: "string", description: "camera or senato", required: true },
+  endpoint: { type: "string", description: "camera, senato or eli-dl", required: true },
   query: { type: "string", description: "SPARQL SELECT query", required: true },
   limit: { type: "string", default: "25", description: "Max rows to return" },
   format: { type: "string", default: "csv", description: "csv | jsonl" },
@@ -1295,8 +1295,8 @@ const sparqlArgs = {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 async function runSparqlArgs(args: Record<string, any>): Promise<void> {
   const endpoint = args.endpoint as string;
-  if (endpoint !== "camera" && endpoint !== "senato") {
-    throw new Error('Invalid --endpoint. Allowed: camera, senato.');
+  if (endpoint !== "camera" && endpoint !== "senato" && endpoint !== "eli-dl") {
+    throw new Error('Invalid --endpoint. Allowed: camera, senato, eli-dl.');
   }
   const result = await runTool(sparqlTool, {
     query: args.query as string,
@@ -1310,7 +1310,7 @@ const sparqlQuery = defineCommand({
   meta: {
     name: "query",
     description: withExamples(
-      "Execute a free SPARQL SELECT query on Camera or Senato.",
+      "Execute a free SPARQL SELECT query on Camera, Senato or ELI-DL (experimental, legislature 19 only).",
       sparqlTool.examples,
     ),
   },
@@ -1851,7 +1851,7 @@ const main = defineCommand({
       subCommands: { list: documentsList },
     }),
     sparql: defineCommand({
-      meta: { name: "sparql", description: "Free SPARQL SELECT query on Camera or Senato (use: sparql query --endpoint ...)" },
+      meta: { name: "sparql", description: "Free SPARQL SELECT query on Camera, Senato or ELI-DL (use: sparql query --endpoint ...)" },
       subCommands: { query: sparqlQuery },
     }),
     rank: defineCommand({

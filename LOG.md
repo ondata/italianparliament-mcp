@@ -2,6 +2,13 @@
 
 > I riferimenti a `docs/note-gestori-lod/`, `docs/campagna-parlamento-aperto/`, `docs/news-agent/` e `tmp/` rimandano a **cartelle di lavoro non versionate** (in `.gitignore`): bozze di segnalazione ai gestori dei dati, materiali di campagna, report dell'agente news-driven e materiale di analisi temporaneo, che restano locali. Su GitHub quei percorsi non esistono; sono citati per tracciare dove è stata portata ogni segnalazione o analisi.
 
+## 2026-12-29 — endpoint ELI-DL: nel tool `sparql` e come riserva di `bill-progress`
+
+- `sparql --endpoint eli-dl` interroga il [laboratorio ELI-DL](https://dati.camera.it/eli-dl-lab/) della Camera: iter di Camera e Senato in un grafo unico, sperimentale, solo XIX legislatura. Risponde mentre `/sparql` è in 503.
+- Limiti misurati: 403 del filtro di sicurezza su query di aggregazione, compreso l'esempio ufficiale «Progetti per ramo e iniziativa» (non documentato); dati in ritardo: S.2116 risulta in commissione, il repertorio Senato la dà approvata in via definitiva il 22/12.
+- `bill-progress` sul ramo Camera usa ELI-DL come riserva quando `/sparql` non risponde (solo XIX), con una NOTA su fonte e possibile ritardo; se l'atto non è in ELI-DL resta l'errore originale. Date identiche a quelle OCD registrate su C.703-B e C.2696 (15 stati), diciture più generiche.
+- Niente tool nuovo per l'iter unificato: `bill-progress --branch S` collega già le fasi dei due rami, con dati più aggiornati.
+
 ## 2026-12-28 — endpoint SPARQL della Camera: da 503 a 404
 
 - `https://dati.camera.it/sparql` ora risponde 404 «Pagina non trovata» (GET, con e senza query) e 405 in POST; prima era 503 per manutenzione. Prova alle 14:10 UTC dalla rete locale; anche la CLI fallisce (`SPARQL request failed with status 404`).

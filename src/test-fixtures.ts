@@ -3,8 +3,8 @@
  * `src/test-setup.ts`: il codice di produzione e il bundle Worker non lo
  * importano, quindi niente `node:fs` fuori dai test.
  *
- * `SPARQL_FIXTURES=record`: le richieste ai due endpoint SPARQL vanno in rete e
- * ogni risposta 200 si salva in `test/fixtures/sparql/<camera|senato>/<sha256(query)>.json.gz`.
+ * `SPARQL_FIXTURES=record`: le richieste agli endpoint SPARQL vanno in rete e
+ * ogni risposta 200 si salva in `test/fixtures/sparql/<camera|senato|eli-dl>/<sha256(query)>.json.gz`.
  * Compresse perché in chiaro pesano ~22 MB (quasi tutto pagine di voti del
  * Senato) contro ~0,5 MB; il diff leggibile si recupera con `.gitattributes`
  * (vedi RELEASING.md).
@@ -24,7 +24,9 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { gunzipSync, gzipSync } from "node:zlib";
-import { CAMERA_ENDPOINT, SENATO_ENDPOINT } from "./core/endpoints.js";
+import { CAMERA_ENDPOINT, ELI_DL_ENDPOINT, SENATO_ENDPOINT } from "./core/endpoints.js";
+
+type FixtureEndpoint = "camera" | "senato" | "eli-dl";
 
 export type FixtureMode = "record" | "replay";
 
@@ -55,14 +57,15 @@ export function recordedAt(): string {
   return (JSON.parse(readFileSync(MANIFEST_PATH, "utf8")) as { recordedAt: string }).recordedAt;
 }
 
-export function fixturePath(endpoint: "camera" | "senato", query: string): string {
+export function fixturePath(endpoint: FixtureEndpoint, query: string): string {
   const hash = createHash("sha256").update(query).digest("hex");
   return resolve(FIXTURES_DIR, endpoint, `${hash}.json.gz`);
 }
 
-function endpointOf(url: string): "camera" | "senato" | undefined {
+function endpointOf(url: string): FixtureEndpoint | undefined {
   if (url.startsWith(`${CAMERA_ENDPOINT}?`)) return "camera";
   if (url.startsWith(`${SENATO_ENDPOINT}?`)) return "senato";
+  if (url.startsWith(`${ELI_DL_ENDPOINT}?`)) return "eli-dl";
   return undefined;
 }
 

@@ -419,3 +419,4 @@ Query SPARQL libera. Funziona anche senza il sotto-comando `query` (es. `sparql 
 italianparliament sparql query --endpoint camera --query "SELECT ?s WHERE { ?s a <...> } LIMIT 10"
 italianparliament sparql --endpoint senato --query "SELECT ?s WHERE { ?s ?p ?o } LIMIT 10"
 ```
+`--endpoint eli-dl`: laboratorio sperimentale della Camera, iter di Camera e Senato in un grafo unico, solo XIX legislatura. Può essere in ritardo sugli ultimi passaggi (per lo stato attuale usare `bill-progress`) e rifiuta con 403 alcune query di aggregazione (`COUNT`, `GROUP BY`).

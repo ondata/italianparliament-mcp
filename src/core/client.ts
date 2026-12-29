@@ -1,6 +1,7 @@
 import {
   CAMERA_ENDPOINT,
   SENATO_ENDPOINT,
+  ELI_DL_ENDPOINT,
   DEFAULT_TIMEOUT_MS,
   DEFAULT_MAX_RETRIES,
 } from "./endpoints.js";
@@ -55,7 +56,7 @@ function throttleSenato(): Promise<void> {
  * test lo scrive a fine run in `tmp/sparql-requests.json` (`src/test-setup.ts`)
  * per sapere quanto costa ogni run e quali test sono voraci.
  */
-export const requestCounts = { camera: 0, senato: 0 };
+export const requestCounts = { camera: 0, senato: 0, "eli-dl": 0 };
 
 async function sparqlRequest(
   endpoint: string,
@@ -68,6 +69,7 @@ async function sparqlRequest(
     try {
       if (endpoint === SENATO_ENDPOINT) requestCounts.senato++;
       else if (endpoint === CAMERA_ENDPOINT) requestCounts.camera++;
+      else if (endpoint === ELI_DL_ENDPOINT) requestCounts["eli-dl"]++;
       const params = new URLSearchParams({
         query,
         format: "application/json",
@@ -140,4 +142,34 @@ export async function snQuery(
     opts.timeoutMs ?? DEFAULT_TIMEOUT_MS,
     opts.maxRetries ?? DEFAULT_MAX_RETRIES,
   );
+}
+
+/**
+ * Endpoint ELI-DL. Il filtro di sicurezza della Camera risponde 403 ad alcune
+ * query legittime, compreso un esempio con COUNT e GROUP BY pubblicato nel
+ * laboratorio stesso (2026-12-29): il messaggio lo dice, perché un 403 nudo si
+ * legge come IP bloccato.
+ */
+export async function elQuery(
+  query: string,
+  opts: { timeoutMs?: number; maxRetries?: number } = {},
+): Promise<SparqlResults> {
+  try {
+    return await sparqlRequest(
+      ELI_DL_ENDPOINT,
+      query,
+      opts.timeoutMs ?? DEFAULT_TIMEOUT_MS,
+      opts.maxRetries ?? DEFAULT_MAX_RETRIES,
+    );
+  } catch (err) {
+    if (err instanceof SparqlError && err.status === 403) {
+      throw new SparqlError(
+        "Query rifiutata dal filtro di sicurezza della Camera (403). Succede con query di aggregazione (COUNT, GROUP BY), anche con un esempio ufficiale del laboratorio ELI-DL. Non significa che il dato manchi.",
+        err.endpoint,
+        403,
+        err,
+      );
+    }
+    throw err;
+  }
 }

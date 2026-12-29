@@ -1,5 +1,8 @@
 export const CAMERA_ENDPOINT = "https://dati.camera.it/sparql";
 export const SENATO_ENDPOINT = "https://dati.senato.it/sparql";
+// Laboratorio ELI-DL della Camera (sperimentale): iter di Camera e Senato in un
+// grafo unico, solo XIX legislatura. Servizio separato da CAMERA_ENDPOINT.
+export const ELI_DL_ENDPOINT = "https://dati.camera.it/eli-dl-lab/parl-consolidato/query";
 
 export const DEFAULT_TIMEOUT_MS = 60_000;
 // L'endpoint della Camera "flappa" (finestre di errore di pochi secondi):

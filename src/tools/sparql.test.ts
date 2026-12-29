@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { afterEach, describe, it, expect, vi } from "vitest";
 import { sparqlTool, validateSelectQuery } from "./sparql.js";
 
 describe("sparql tool", () => {
@@ -70,6 +70,37 @@ describe("sparql tool", () => {
       });
       expect(result.rows.length).toBe(1);
     }, 30000);
+  });
+
+  describe("eli-dl", () => {
+    const query = `PREFIX dl: <http://data.europa.eu/eli/eli-draft-legislation-ontology#>
+SELECT ?numero ?inizio WHERE {
+  ?cercato dl:activity_id "C.2721" ; dl:forms_part_of ?progetto .
+  ?lettura dl:forms_part_of ?progetto ; dl:activity_id ?numero ; dl:activity_order ?ordine .
+  OPTIONAL { ?lettura dl:activity_start_date ?inizio }
+} ORDER BY ?ordine`;
+
+    afterEach(() => {
+      vi.restoreAllMocks();
+    });
+
+    it("da un numero Camera restituisce le letture dei due rami", async () => {
+      const result = await sparqlTool.execute({ query, endpoint: "eli-dl", limit: 10 });
+      expect(result.rows).toEqual([
+        { numero: "S.1519", inizio: "2025-06-03" },
+        { numero: "C.2721", inizio: "2025-11-27" },
+      ]);
+    }, 30000);
+
+    it("su 403 spiega il filtro della Camera e non ritenta", async () => {
+      const spy = vi
+        .spyOn(globalThis, "fetch")
+        .mockResolvedValue(new Response("Richiesta non consentita", { status: 403 }));
+      await expect(
+        sparqlTool.execute({ query, endpoint: "eli-dl", limit: 10 }),
+      ).rejects.toThrow("filtro di sicurezza della Camera");
+      expect(spy).toHaveBeenCalledTimes(1);
+    });
   });
 
   describe("integration", () => {

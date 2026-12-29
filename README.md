@@ -158,7 +158,7 @@ Il testo integrale di un DDL non è nei dati aperti SPARQL (solo metadati). Ques
 |---------|---------|
 | `rank list` | Classifiche di attività parlamentare (`--rank-by`: aic-primo-firmatario, aic-cofirmatario, bills-primo-firmatario, bills-cofirmatario, speeches, sindacato-ispettivo, ddl-senato) |
 | `group-rank list` | Classifica dei gruppi Camera per AIC o DDL (primo firmatario), con conteggio, numero membri e media per membro |
-| `sparql query` | Query SPARQL libera contro l'endpoint Camera o Senato (per dati non coperti dagli altri comandi) |
+| `sparql query` | Query SPARQL libera contro l'endpoint Camera, Senato o ELI-DL (laboratorio sperimentale della Camera con l'iter dei due rami, solo XIX legislatura) (per dati non coperti dagli altri comandi) |
 
 I comandi `bills`, `aic`, `votes`, `senato-votes` e `amendments` accettano `--count-only` per ottenere solo il numero totale (utile per confronti fra legislature senza scaricare le righe).
 

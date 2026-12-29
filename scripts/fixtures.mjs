@@ -27,7 +27,7 @@ const DIR = resolve(process.cwd(), "test/fixtures/sparql");
 const MANIFEST = resolve(DIR, "manifest.json");
 const USED = resolve(process.cwd(), "tmp/fixtures-used.txt");
 const MISSING = resolve(process.cwd(), "tmp/fixtures-missing.txt");
-const ENDPOINTS = ["camera", "senato"];
+const ENDPOINTS = ["camera", "senato", "eli-dl"];
 
 const cmd = process.argv[2];
 if (cmd === "start") {
